@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PIXIT — Less weight. More pixels.</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F6;--card:#fff;--ink:#202020;--mut:#777;--acc:#526BFF;--yel:#F5D76E;--ok:#4f9a6b;--line:#E5E3DE;--err:#c4513d;
+--ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--hand:Caveat,"Segoe Print","Bradley Hand",cursive;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1c1b19;--card:#252421;--ink:#f1efe9;--mut:#a09d95;--line:#3a3833;--acc:#7a8dff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--ui);overflow-x:hidden}
+.hand{font-family:var(--hand);font-weight:600;color:var(--acc)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:20px;letter-spacing:-.02em;text-decoration:none}
+.pill{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);background:var(--card);white-space:nowrap}
+nav .links{display:flex;align-items:center;gap:22px;font-size:14px}
+nav .links a{text-decoration:none;color:var(--mut);transition:color .15s}
+nav .links a:hover{color:var(--ink)}
+nav .links a.creator{display:inline-flex;align-items:center;gap:6px}
+nav .links a.creator svg{color:#0A66C2}
+@media (max-width:560px){nav .links a.creator .cl{display:none}}
+/* hero */
+.hero{position:relative;padding:56px 0 30px;text-align:center}
+h1{font-size:clamp(34px,6.4vw,66px);line-height:1.04;letter-spacing:-.035em;margin:14px auto 16px;max-width:13em;font-weight:700}
+.hero p.sub{color:var(--mut);max-width:34em;margin:0 auto;font-size:clamp(16px,2vw,19px)}
+.note{display:inline-flex;align-items:center;gap:6px;font-size:24px;transform:rotate(-2deg)}
+.doodle{position:absolute;pointer-events:none;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-9px) rotate(4deg)}}
+.arrow{display:block;margin:6px auto -4px;width:60px;height:56px}
+/* workspace */
+.ws{position:relative;margin:6px 0 0}
+.frame{position:absolute;inset:0;border:2.5px dashed #b9b5aa;border-radius:22px;filter:url(#rough);pointer-events:none;transition:border-color .2s,background .2s}
+.drop{position:relative;padding:44px 24px;text-align:center;border-radius:22px;background:#fffefb;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .drop{background:#22211e}}
+.drop.over .frame,.ws.over .frame{border-color:var(--acc);animation:march .6s linear infinite;background:rgba(82,107,255,.06)}
+@keyframes march{to{stroke-dashoffset:12}}
+.drop h2{margin:6px 0 0;font-size:26px;letter-spacing:-.02em}
+.drop .or{color:var(--mut);margin:0}
+.fmt{font-size:13px;color:var(--mut)}
+.btn{font:600 15px var(--ui);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 var(--ink)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--acc)}
+.btn.acc{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.acc:hover{box-shadow:3px 3px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default;transform:none;box-shadow:none}
+.illus{width:170px;height:100px}
+.err{color:var(--err);font-size:14px;margin:10px 0 0;text-align:center}
+.hidden{display:none!important}
+/* settings */
+.panel{margin-top:26px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:22px}
+.panel h3{margin:0 0 14px;font-size:17px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.field label,.field .lab{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.field small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:6px}
+select,input[type=number]{font:inherit;width:100%;min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input[type=range].q{width:100%;accent-color:var(--acc);height:28px}
+.qv{float:right;font-weight:600;color:var(--acc)}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;font:500 13px var(--ui);min-height:42px;border:0;background:var(--bg);color:var(--mut);cursor:pointer;padding:0 4px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dims{display:flex;gap:6px;margin-top:8px}
+/* queue */
+.qhead{display:flex;justify-content:space-between;align-items:center;margin:34px 0 12px;gap:10px;flex-wrap:wrap}
+.qhead h3{margin:0;font-size:19px}
+.item{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;border:1px solid var(--line);background:var(--card);border-radius:18px;padding:16px;margin-bottom:16px}
+.cmp{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:repeating-conic-gradient(#ecebe6 0 25%,#f6f5f1 0 50%) 0 0/16px 16px;user-select:none;touch-action:pan-y}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cmp .b{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.25);transform:translateX(-1px)}
+.cmp .handle::after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize}
+.cmp:focus-within .handle::after{outline:2px solid #fff;outline-offset:2px}
+.tag{position:absolute;bottom:8px;font:600 10.5px var(--ui);letter-spacing:.04em;background:rgba(32,32,32,.78);color:#fff;padding:3px 7px;border-radius:5px;pointer-events:none}
+.tag.l{left:8px}.tag.r{right:8px;background:var(--acc)}
+.sk{background:linear-gradient(90deg,var(--line) 25%,var(--bg) 50%,var(--line) 75%);background-size:200% 100%;animation:sh 1.2s linear infinite;border-radius:8px}
+@keyframes sh{to{background-position:-200% 0}}
+.cmp.sk{aspect-ratio:16/10}
+.meta{display:flex;flex-direction:column;gap:8px;min-width:0}
+.top{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.fn{font-weight:600;word-break:break-all;line-height:1.3}
+.x{border:0;background:none;cursor:pointer;color:var(--mut);padding:4px;border-radius:6px;display:grid}
+.x:hover{color:var(--err)}
+.st{font-size:12px;border-radius:99px;padding:2px 9px;border:1px solid var(--line);color:var(--mut);align-self:flex-start}
+.st.done{color:var(--ok);border-color:var(--ok)}.st.error{color:var(--err);border-color:var(--err)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:14px}
+dt{color:var(--mut)}dd{margin:0;font-variant-numeric:tabular-nums}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .6s ease}
+.itnote{font-size:12.5px;color:var(--mut)}
+.thumbrow{display:flex;gap:10px;align-items:center}
+.thumbrow img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+/* results */
+.res{border:1.5px solid var(--ink);border-radius:22px;padding:26px;background:var(--card);position:relative;margin-top:10px}
+.res .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:16px 0 20px}
+.stat b{display:block;font-size:clamp(24px,4vw,36px);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:13px;color:var(--mut)}
+.stat.big b{color:var(--ok)}
+.rtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.rtop .hand{font-size:28px}
+.check{width:46px;height:46px}
+.check circle{stroke-dasharray:140;stroke-dashoffset:140;animation:dr .7s .1s ease forwards}
+.check path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .4s .7s ease forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+/* how/footer */
+section.how{padding:70px 0 20px}
+section.how h2{font-size:28px;letter-spacing:-.025em;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.steps p{color:var(--mut);margin:4px 0 0;font-size:15px}
+.steps b{display:block;font-size:17px}
+.steps .hand{font-size:30px;line-height:1}
+.about{max-width:38em;color:var(--mut);margin-top:34px}
+footer{margin-top:70px;border-top:1px solid var(--line);padding:26px 0 34px;font-size:14px;color:var(--mut)}
+footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{padding:0;gap:18px}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+@media (max-width:860px){.grid{grid-template-columns:1fr 1fr}.item{grid-template-columns:1fr}.res .stats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}.doodle.d2{display:none}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}nav .links a.opt,nav .pill{display:none}.btn{width:100%}.btn.sm{width:auto}.acts .btn{flex:1 1 100%}.drop{padding:32px 16px}.hero{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
+
+<div class="wrap">
+<nav aria-label="Main">
+  <a class="logo" href="#top" aria-label="pixit home">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#202020" stroke-width="1.4" fill="none"><rect x="2" y="2" width="6.5" height="6.5" fill="#526BFF"/><rect x="9.8" y="2.3" width="6.5" height="6.5"/><rect x="17.5" y="1.8" width="6.5" height="6.5" fill="#526BFF"/><rect x="2.2" y="9.7" width="6.5" height="6.5"/><rect x="9.6" y="9.5" width="6.5" height="6.5" fill="#F5D76E"/><rect x="17.7" y="10" width="6.5" height="6.5"/><rect x="1.9" y="17.5" width="6.5" height="6.5" fill="#526BFF"/></g></svg>
+    <span>pixit.</span>
+  </a>
+  <div class="links">
+    <span class="pill">Free image optimizer</span>
+    <a href="#compress">Compress</a><a href="#how">How it works</a><a class="opt" href="#about">About</a>
+    <a class="creator" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Creator on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span class="cl">Creator</span></a>
+    <a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <svg class="doodle" style="left:2%;top:50px;width:46px" viewBox="0 0 40 40" fill="none" stroke="#202020" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 3c1 8 3 14 16 17-13 3-15 9-16 17-1-8-3-14-16-17 13-3 15-9 16-17z" fill="#F5D76E"/></svg>
+  <svg class="doodle d2" style="right:1%;top:70px;width:92px;animation-delay:-3s" viewBox="0 0 90 50" fill="none" stroke="#202020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42c-9 1-16-5-14-12 2-6 9-8 14-5 1-9 12-14 21-9 6 3 8 8 8 11 9-3 18 3 16 11-1 5-6 6-10 6z"/></svg>
+  <svg class="doodle d2" style="left:12%;top:230px;width:26px;animation-delay:-5s" viewBox="0 0 30 30" fill="none" stroke="#526BFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3v24M3 15h24M7 7l16 16M23 7L7 23"/></svg>
+  <span class="note hand">psst... your files are about to get smaller!</span>
+  <h1>Your images deserve to travel light.</h1>
+  <p class="sub">Compress, optimize and convert your images without sacrificing the details that matter.</p>
+  <svg class="arrow" viewBox="0 0 60 56" fill="none" stroke="#526BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c-8 14 2 26 20 32M34 36l-12-3M34 36l-6 11"/></svg>
+</header>
+
+<main id="compress">
+  <div class="ws" id="ws">
+    <div class="frame"></div>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop images here or browse files">
+      <svg class="illus" viewBox="0 0 170 100" fill="none" stroke="#202020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M58 12l44 1 9 10 1 62-54 1z" fill="#fff"/><path d="M102 13l1 10 9 0"/>
+        <path d="M64 70l14-18 10 11 7-8 12 15z" fill="#F5D76E"/><circle cx="73" cy="36" r="5"/>
+        <path d="M10 50h30M32 42l8 8-8 8"/><path d="M160 50h-30M138 42l-8 8 8 8"/>
+        <path d="M22 20l3 8M26 18l-2 6M140 16l4 6M146 14l-3 7" stroke="#526BFF"/>
+      </svg>
+      <h2>Drop your images here</h2>
+      <p class="or"><span class="hand" style="font-size:24px">Drop it here!</span> or browse your files</p>
+      <button class="btn acc" id="pick" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Choose images</button>
+      <p class="fmt">JPG, JPEG, PNG, WebP and AVIF · up to 50 MB each · stays on your device</p>
+      <p class="err hidden" id="err" role="alert"></p>
+    </div>
+    <input id="file" type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,.jpg,.jpeg,.png,.webp,.avif" class="hidden">
+  </div>
+
+  <div id="app" class="hidden">
+    <section class="panel" aria-labelledby="sh">
+      <h3 id="sh">Settings</h3>
+      <div class="grid">
+        <div class="field"><label for="q">Quality <span class="qv" id="qv">75</span></label><input class="q" id="q" type="range" min="1" max="100" value="75"><small>Lower means a smaller file. Applies to JPEG, WebP and AVIF.</small></div>
+        <div class="field"><label for="fmt">Output format</label><select id="fmt"><option value="original">Original</option><option value="jpeg">JPEG</option><option value="png">PNG</option><option value="webp">WebP</option><option value="avif">AVIF</option></select><small id="fmtnote">Keep each image’s own format.</small></div>
+        <div class="field"><span class="lab">Resize</span><div class="seg" id="rs"><button type="button" aria-pressed="true" data-v="0">Original</button><button type="button" aria-pressed="false" data-v="1">Custom</button></div><div class="dims hidden" id="dims"><input id="rw" type="number" min="1" placeholder="Width" aria-label="Width in pixels"><input id="rh" type="number" min="1" placeholder="Height" aria-label="Height in pixels"></div><small id="rsnote">Keep the pixel dimensions as they are.</small></div>
+        <div class="field"><span class="lab">Mode</span><div class="seg" id="md"><button type="button" aria-pressed="true" data-v="balanced">Balanced</button><button type="button" aria-pressed="false" data-v="high">Smaller</button><button type="button" aria-pressed="false" data-v="best">Sharper</button></div><small id="mdnote">Uses your quality setting as is.</small></div>
+      </div>
+    </section>
+
+    <div id="results"></div>
+    <div class="qhead"><h3 id="qt">Your images</h3><button class="btn ghost sm" id="add" type="button">Add more</button></div>
+    <div id="list" aria-live="polite"></div>
+  </div>
+</main>
+
+<section class="how" id="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div><span class="hand">1.</span><b>Drop</b><p>Add one image or fifty. Nothing is sent anywhere; your browser does the work.</p></div>
+    <div><span class="hand">2.</span><b>Tune</b><p>Pick a quality, a format and a size. Results update as you move the slider.</p></div>
+    <div><span class="hand">3.</span><b>Compare and save</b><p>Drag the slider to check the details, then download one file or a ZIP.</p></div>
+  </div>
+  <p class="about" id="about"><b style="color:var(--ink)">About.</b> PIXIT is a small tool with one job: shrink image files without making you squint. It runs entirely in your browser using the Canvas API, so your pictures never leave your device.</p>
+</section>
+</div>
+
+<footer><div class="wrap"><div class="row">
+  <a class="logo" href="#top" style="font-size:17px"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><rect x="2" y="2" width="9" height="9" fill="#526BFF"/><rect x="14" y="2" width="9" height="9"/><rect x="2" y="14" width="9" height="9"/><rect x="14" y="14" width="9" height="9" fill="#F5D76E"/></g></svg>pixit.</a>
+  <span>Made with pixels and a little imagination.</span>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#" onclick="return false">Privacy</a><a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+</div><p style="margin:14px 0 0;font-size:13px">© 2026 PIXIT. All rights reserved.</p></div></footer>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),MAX=50*1048576;
+const OK=['image/jpeg','image/png','image/webp','image/avif'];
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+const S={q:75,fmt:'original',resize:false,w:'',h:'',mode:'balanced'};
+let items=[],uid=0,run=0,timer;
+const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showErr(m){const e=$('#err');e.textContent=m||'';e.classList.toggle('hidden',!m)}
+
+/* intake */
+function add(files){
+  const bad=[];
+  for(const f of files){
+    const t=f.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'})[f.name.split('.').pop().toLowerCase()];
+    if(!OK.includes(t)){bad.push(f.name+' isn’t a supported format (use JPG, PNG, WebP or AVIF).');continue}
+    if(f.size>MAX){bad.push(f.name+' is over 50 MB.');continue}
+    items.push({id:++uid,file:f,type:t,url:URL.createObjectURL(f),status:'queued'});
+  }
+  showErr(bad.join(' '));
+  if(items.length){$('#app').classList.remove('hidden');schedule(0)}
+}
+const fi=$('#file');
+$('#pick').onclick=e=>{e.stopPropagation();fi.click()};
+$('#add').onclick=()=>fi.click();
+$('#drop').onclick=()=>fi.click();
+$('#drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
+fi.onchange=()=>{add([...fi.files]);fi.value=''};
+const ws=$('#ws');
+['dragenter','dragover'].forEach(n=>ws.addEventListener(n,e=>{e.preventDefault();ws.classList.add('over')}));
+['dragleave','drop'].forEach(n=>ws.addEventListener(n,e=>{e.preventDefault();if(n==='drop'||!ws.contains(e.relatedTarget))ws.classList.remove('over')}));
+ws.addEventListener('drop',e=>add([...e.dataTransfer.files]));
+
+/* settings */
+$('#q').oninput=e=>{S.q=+e.target.value;$('#qv').textContent=S.q;schedule()};
+$('#fmt').onchange=e=>{S.fmt=e.target.value;$('#fmtnote').textContent={original:'Keep each image’s own format.',jpeg:'Small photos; no transparency.',png:'Lossless; best for graphics. Quality is ignored.',webp:'Modern and small. Works in all current browsers.',avif:'Smallest, but many browsers can’t encode it; we fall back to WebP.'}[S.fmt];schedule()};
+function seg(id,cb){$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b.dataset.v)}}
+seg('#rs',v=>{S.resize=v==='1';$('#dims').classList.toggle('hidden',!S.resize);$('#rsnote').textContent=S.resize?'Fits inside your size. Leave one box empty to keep the ratio.':'Keep the pixel dimensions as they are.';schedule()});
+seg('#md',v=>{S.mode=v;$('#mdnote').textContent={balanced:'Uses your quality setting as is.',high:'Cuts quality by about a third for the smallest files.',best:'Never goes below quality 92. Larger files, cleaner detail.'}[v];schedule()});
+$('#rw').oninput=e=>{S.w=e.target.value;schedule()};$('#rh').oninput=e=>{S.h=e.target.value;schedule()};
+
+/* compression */
+function schedule(d=350){clearTimeout(timer);timer=setTimeout(runAll,d)}
+async function runAll(){
+  const my=++run;
+  items.forEach(i=>{i.status='working';i.err=null});render();
+  for(const it of items){
+    if(my!==run)return;
+    try{await compress(it)}catch(e){it.status='error';it.err=e.message||'Could not process this image.'}
+    if(my!==run)return;
+    render();
+  }
+}
+async function load(file){
+  try{return await createImageBitmap(file)}catch{}
+  return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Your browser couldn’t read this image.'));im.src=URL.createObjectURL(file)});
+}
+const enc=(c,t,q)=>new Promise(r=>c.toBlob(b=>r(b),t,q));
+async function compress(it){
+  const img=await load(it.file);it.w=img.width;it.h=img.height;
+  let w=img.width,h=img.height;
+  if(S.resize&&(+S.w||+S.h)){
+    const sw=+S.w?+S.w/w:Infinity,sh=+S.h?+S.h/h:Infinity,s=Math.min(sw,sh);
+    w=Math.max(1,Math.round(w*s));h=Math.max(1,Math.round(h*s));
+  }
+  const want=S.fmt==='original'?it.type:'image/'+S.fmt;
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d');
+  if(want==='image/jpeg'){g.fillStyle='#fff';g.fillRect(0,0,w,h)}
+  g.imageSmoothingQuality='high';g.drawImage(img,0,0,w,h);
+  let q=S.q/100;if(S.mode==='high')q*=.67;if(S.mode==='best')q=Math.max(q,.92);
+  q=Math.min(1,Math.max(.01,q));
+  let blob=await enc(c,want,q),note='';
+  if(!blob)throw new Error('Encoding failed.');
+  if(blob.type!==want){note=(want==='image/avif'?'AVIF':want.split('/')[1].toUpperCase())+' encoding isn’t supported in this browser, so it was saved as '+(blob.type.split('/')[1]||'PNG').toUpperCase()+'.'}
+  const same=blob.type===it.type&&w===img.width&&h===img.height;
+  if(same&&blob.size>=it.file.size){blob=it.file;note='Already well optimized, so the original was kept.'}
+  else if(blob.size>=it.file.size&&!S.resize&&S.fmt==='original'){}
+  if(it.out)URL.revokeObjectURL(it.out.url);
+  const ext=EXT[blob.type]||'png';
+  it.out={blob,url:URL.createObjectURL(blob),w,h,note,name:it.file.name.replace(/\.[^.]+$/,'')+'-pixit.'+ext};
+  it.status='done';
+  if(img.close)img.close();
+}
+
+/* render */
+function render(){
+  const list=$('#list');
+  const done=items.filter(i=>i.status==='done');
+  $('#qt').textContent=items.length+(items.length===1?' image':' images');
+  list.innerHTML=items.map(it=>{
+    const o=it.out,pct=o?Math.round((1-o.blob.size/it.file.size)*100):0,busy=it.status==='working'||it.status==='queued';
+    const stLab={queued:'Waiting',working:'Compressing…',done:'Done',error:'Error'}[it.status];
+    return `<article class="item" data-id="${it.id}"><div>${
+      it.status==='done'?`<div class="cmp" style="--p:50%"><img src="${o.url}" alt="Optimized version of ${esc(it.file.name)}"><img class="b" src="${it.url}" alt="Original ${esc(it.file.name)}"><span class="tag l">ORIGINAL</span><span class="tag r">PIXIT OPTIMIZED</span><div class="handle"></div><input type="range" min="0" max="100" value="50" aria-label="Compare original and optimized"></div>`
+      :it.status==='error'?`<div class="thumbrow"><img src="${it.url}" alt=""><p class="err" style="margin:0;text-align:left">${esc(it.err)}</p></div>`
+      :`<div class="cmp sk" role="status" aria-label="Processing"></div>`}</div>
+    <div class="meta"><div class="top"><div class="fn">${esc(it.file.name)}</div><button class="x" data-rm="${it.id}" aria-label="Remove ${esc(it.file.name)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <span class="st ${it.status}">${stLab}</span>
+    <dl><dt>Original</dt><dd>${fmt(it.file.size)}${it.w?` · ${it.w}×${it.h}`:''}</dd>
+    <dt>Optimized</dt><dd>${busy?'<span class="sk" style="display:inline-block;width:110px;height:14px;vertical-align:middle"></span>':o?fmt(o.blob.size)+` · ${o.w}×${o.h}`:'—'}</dd>
+    <dt>Saved</dt><dd>${o?pct+'%':'—'}</dd></dl>
+    ${o?`<div class="bar" role="img" aria-label="${pct}% smaller"><i style="width:${Math.max(0,pct)}%"></i></div>${o.note?`<div class="itnote">${esc(o.note)}</div>`:''}<div><button class="btn sm" data-dl="${it.id}" type="button">Download</button></div>`:''}</div></article>`;
+  }).join('');
+  renderResults(done);
+}
+function renderResults(done){
+  const r=$('#results');
+  if(!done.length||done.length<items.length){r.innerHTML=done.length||!items.length?'':'';if(!done.length)return}
+  if(done.length<items.length){r.innerHTML='';return}
+  const a=done.reduce((s,i)=>s+i.file.size,0),b=done.reduce((s,i)=>s+i.out.blob.size,0),sv=a-b,p=a?Math.round(sv/a*100):0;
+  r.innerHTML=`<section class="res" aria-label="Results"><div class="rtop"><svg class="check" viewBox="0 0 46 46" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="23" cy="23" r="20"/><path d="M14 24l7 7 12-14"/></svg><div><b style="font-size:19px">Compression complete</b><br><span class="hand">${sv>0?'Look how much lighter!':'Already pretty light.'}</span></div></div>
+  <div class="stats"><div class="stat"><b>${fmt(a)}</b><span>Original</span></div><div class="stat"><b>${fmt(b)}</b><span>Optimized</span></div><div class="stat"><b>${fmt(Math.max(0,sv))}</b><span>Space saved</span></div><div class="stat big"><b>${Math.max(0,p)}%</b><span>Reduction</span></div></div>
+  <div class="acts">${done.length===1?'<button class="btn acc" data-dl="'+done[0].id+'" type="button">Download</button>':'<button class="btn acc" id="zip" type="button">Download all as ZIP</button>'}<button class="btn ghost" id="again" type="button">Compress another image</button></div><p class="err hidden" id="dlerr" role="alert"></p></section>`;
+}
+
+/* actions */
+document.addEventListener('input',e=>{
+  const r=e.target.closest('.cmp input');if(r)r.parentElement.style.setProperty('--p',r.value+'%');
+});
+document.addEventListener('click',async e=>{
+  const rm=e.target.closest('[data-rm]');
+  if(rm){const i=items.findIndex(x=>x.id==rm.dataset.rm),it=items[i];URL.revokeObjectURL(it.url);if(it.out)URL.revokeObjectURL(it.out.url);items.splice(i,1);if(!items.length)reset();else render();return}
+  const dl=e.target.closest('[data-dl]');
+  if(dl){const it=items.find(x=>x.id==dl.dataset.dl);save(it.out.name,it.out.blob);return}
+  if(e.target.closest('#again'))reset();
+  if(e.target.closest('#zip')){
+    const used={},files=[];
+    for(const it of items.filter(i=>i.out)){
+      let n=it.out.name;if(used[n]){const d=n.lastIndexOf('.');n=n.slice(0,d)+'-'+used[n]+n.slice(d)}used[it.out.name]=(used[it.out.name]||0)+1;
+      files.push({name:n,data:new Uint8Array(await it.out.blob.arrayBuffer())});
+    }
+    save('pixit-images.zip',zip(files));
+  }
+});
+function reset(){clearTimeout(timer);run++;items.forEach(i=>{URL.revokeObjectURL(i.url);if(i.out)URL.revokeObjectURL(i.out.url)});items=[];$('#app').classList.add('hidden');$('#list').innerHTML='';$('#results').innerHTML='';showErr('');window.scrollTo({top:0,behavior:'smooth'})}
+let dls;
+async function save(name,blob){
+  try{
+    if(dls===undefined)dls=(window.claude&&await claude.use('downloads'))||null;
+    if(dls){await dls.save({filename:name,data:new Uint8Array(await blob.arrayBuffer())});return}
+  }catch(err){if(err&&err.code==='declined')return;const m=$('#dlerr');if(m){m.textContent='Couldn’t save '+name+' here. Try opening this page in its own tab.';m.classList.remove('hidden')}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+}
+
+/* store-only ZIP */
+const T=new Uint32Array(256).map((_,n)=>{let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;return c>>>0});
+const crc=b=>{let c=-1;for(let i=0;i<b.length;i++)c=T[(c^b[i])&255]^(c>>>8);return(c^-1)>>>0};
+function zip(files){
+  const te=new TextEncoder(),parts=[],cd=[];let off=0,cs=0;
+  for(const f of files){
+    const n=te.encode(f.name),c=crc(f.data),z=f.data.length;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint32(14,c,true);h.setUint32(18,z,true);h.setUint32(22,z,true);h.setUint16(26,n.length,true);
+    parts.push(h,n,f.data);
+    const d=new DataView(new ArrayBuffer(46));d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint32(16,c,true);d.setUint32(20,z,true);d.setUint32(24,z,true);d.setUint16(28,n.length,true);d.setUint32(42,off,true);
+    cd.push(d,n);off+=30+n.length+z;cs+=46+n.length;
+  }
+  const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cd,e],{type:'application/zip'});
+}
+})();
+</script>
+</body>
+</html>
