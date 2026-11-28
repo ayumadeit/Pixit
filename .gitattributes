@@ -1,0 +1,3 @@
+# Ensure GitHub Linguist accurately detects all TypeScript source files
+*.ts linguist-detectable=true
+backend/src/** linguist-language=TypeScript
