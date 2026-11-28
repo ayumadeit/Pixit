@@ -1,49 +1,75 @@
 # Pixit 🖼️⚡
 
 > **Less weight. More pixels.**  
-> A playful, lightweight, privacy-first in-browser image compressor and optimizer.
+> A playful, high-performance image compression and optimization platform powered by an Express/Sharp backend and a responsive, interactive frontend.
 
 ---
 
 ## ✨ Features
 
-- **🔒 100% Client-Side Privacy**: Runs entirely in your browser using the HTML5 Canvas API. Your images never leave your computer or touch any external server.
-- **🎯 Multiple Formats**: Supports input and output for **JPEG**, **PNG**, **WebP**, and **AVIF** (with automatic fallback where browser encoding isn't supported).
+- **🚀 Sharp Compression Engine**: Enterprise-grade compression using Node.js & Sharp with multi-threaded libvips image processing.
+- **🎯 Multiple Formats**: Supports input and output for **JPEG**, **PNG**, **WebP**, and **AVIF** (with smart fallback and transparent PNG preservation).
 - **🎚️ Interactive Comparison Slider**: Compare the original image side-by-side with the compressed output before saving.
-- **⚡ Flexible Compression Settings**:
-  - Fine-grained quality slider (1–100%)
-  - Compression presets: *Balanced*, *Smaller* (high compression), or *Sharper* (maximum fidelity)
-  - Custom dimension resizing (maintains aspect ratio or custom width/height)
-- **📦 Batch Compression & ZIP Export**: Compress multiple images at once and download them individually or bundled together in a `.zip` archive.
-- **🎨 Handcrafted UI**: Lightweight styling with dark mode support, smooth animations, and playful doodle accents.
+- **⚡ Smart Presets & Quality Tuning**:
+  - `BALANCED`: Ideal trade-off between file size and perceptual quality
+  - `HIGH_COMPRESSION`: Aggressive size reduction for web publishing
+  - `BEST_QUALITY`: Maximum visual fidelity with clean details
+  - Custom quality slider (1–100%) and custom width/height resizing
+- **📦 Batch Compression & ZIP Streaming**: Process multiple images simultaneously with controlled concurrency and download a bundled `.zip` archive.
+- **🛡️ Intelligent File Safeguards**: Automatically prevents negative compression savings by retaining the original file if the output is larger.
+- **🔒 Privacy & Security First**: Magic-byte signature verification, path traversal prevention, rate limiting, and automated 1-hour temp file garbage collection.
+- **🌐 Dual-Engine Architecture**: Seamlessly connects to the Sharp backend API (`/api/v1`) or gracefully falls back to client-side HTML5 Canvas processing when offline.
 
 ---
 
 ## 🚀 Getting Started
 
-Pixit requires no build steps, backend servers, or heavy frameworks.
+### 1. Run the Backend API:
 
-### Run locally:
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ayumadeit/Pixit.git
-   cd Pixit
-   ```
+The backend server starts on `http://localhost:5000` with API endpoints mounted at `http://localhost:5000/api/v1`.
 
-2. Open `index.html` in your favorite modern browser:
-   - On Windows: double-click `index.html` or run `start index.html`
-   - On macOS: `open index.html`
-   - On Linux: `xdg-open index.html`
-   - Or serve with any static server: `npx serve .` / `python -m http.server`
+### 2. Open the Frontend:
+
+Open `index.html` in your browser, or let the backend serve it automatically at `http://localhost:5000`.
+
+The frontend navigation badge will indicate:
+- **`⚡ Sharp Engine (Active)`** when the backend is connected.
+- **`Browser Engine (Offline)`** with automatic Canvas fallback if the backend is stopped.
 
 ---
 
-## 🛠️ How It Works
+## 🧪 Testing
 
-1. **Intake**: Drop images (JPG, PNG, WebP, AVIF up to 50MB each) or use the file picker.
-2. **Processing**: Uses `createImageBitmap` and `HTMLCanvasElement.toBlob()` to resample and re-encode images client-side.
-3. **Packaging**: Generates compliant ZIP archives on the fly in pure JavaScript without external library dependencies using raw byte-level stream construction and CRC-32 checksums.
+Execute the comprehensive Vitest integration test suite (covering uploads, Sharp compression, batch processing, ZIP streaming, and storage cleanup):
+
+```bash
+cd backend
+npm test
+```
+
+---
+
+## 📁 Repository Structure
+
+```
+Pixit/
+├── index.html              # Frontend user interface & comparison slider
+├── api.js                  # Frontend API client for backend integration
+├── backend/                # Production-ready TypeScript / Express / Sharp backend
+│   ├── src/                # Controllers, services, routes, middleware, validators
+│   ├── storage/            # Temporary directories for originals, processed & archives
+│   ├── tests/              # Full Vitest integration test suite
+│   ├── .env.example
+│   ├── package.json
+│   └── README.md           # In-depth backend API documentation
+└── README.md
+```
 
 ---
 
