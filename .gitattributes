@@ -1,3 +1,8 @@
-# Ensure GitHub Linguist accurately detects all TypeScript source files
+# Map all .ts files to TypeScript
+*.ts linguist-language=TypeScript
 *.ts linguist-detectable=true
-backend/src/** linguist-language=TypeScript
+backend/** linguist-vendored=false
+backend/** linguist-detectable=true
+
+# Prevent single-file frontend HTML bundle from skewing stats to 100% HTML
+index.html linguist-detectable=false
