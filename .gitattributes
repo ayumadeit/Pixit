@@ -1,13 +1,12 @@
-# Exclude HTML from repository code statistics
-*.html linguist-detectable=false
-*.html linguist-vendored=true
-
-# Force TypeScript language detection
+* text=auto eol=lf
+*.html -linguist-detectable
+*.html linguist-vendored
+*.html linguist-documentation
 *.ts linguist-language=TypeScript
-*.ts linguist-detectable=true
+*.ts linguist-detectable
 *.tsx linguist-language=TypeScript
-*.tsx linguist-detectable=true
-
-# Force JavaScript language detection
+*.tsx linguist-detectable
 *.js linguist-language=JavaScript
-*.js linguist-detectable=true
+*.js linguist-detectable
+backend/src/** linguist-language=TypeScript
+backend/src/** linguist-detectable
