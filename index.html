@@ -138,7 +138,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
     <span>pixit.</span>
   </a>
   <div class="links">
-    <span class="pill">Free image optimizer</span>
+    <span class="pill" id="engine-status">🔍 Detecting backend...</span>
     <a href="#compress">Compress</a><a href="#how">How it works</a><a class="opt" href="#about">About</a>
     <a class="creator" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Creator on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span class="cl">Creator</span></a>
     <a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg></a>
@@ -208,28 +208,70 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <nav aria-label="Footer"><a href="#about">About</a><a href="#" onclick="return false">Privacy</a><a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
 </div><p style="margin:14px 0 0;font-size:13px">© 2026 PIXIT. All rights reserved.</p></div></footer>
 
+<script src="api.js"></script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),MAX=50*1048576;
 const OK=['image/jpeg','image/png','image/webp','image/avif'];
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
 const S={q:75,fmt:'original',resize:false,w:'',h:'',mode:'balanced'};
-let items=[],uid=0,run=0,timer;
+let items=[],uid=0,run=0,timer,hasBackend=false;
 const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function showErr(m){const e=$('#err');e.textContent=m||'';e.classList.toggle('hidden',!m)}
 
+// Check backend connectivity
+async function initBackendHealth(){
+  const statusEl=$('#engine-status');
+  if(window.PixitApi){
+    hasBackend=await window.PixitApi.checkHealth();
+  }
+  if(statusEl){
+    if(hasBackend){
+      statusEl.textContent='⚡ Sharp Engine (Active)';
+      statusEl.style.borderColor='var(--ok)';
+      statusEl.style.color='var(--ok)';
+      statusEl.title='Connected to PIXIT Sharp backend at '+window.PixitApi.baseUrl;
+    } else {
+      statusEl.textContent='Browser Engine (Offline)';
+      statusEl.title='Backend offline. Running in-browser canvas compression.';
+    }
+  }
+}
+initBackendHealth();
+
 /* intake */
-function add(files){
+async function add(files){
   const bad=[];
+  const validFiles=[];
   for(const f of files){
     const t=f.type||({jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp',avif:'image/avif'})[f.name.split('.').pop().toLowerCase()];
     if(!OK.includes(t)){bad.push(f.name+' isn’t a supported format (use JPG, PNG, WebP or AVIF).');continue}
     if(f.size>MAX){bad.push(f.name+' is over 50 MB.');continue}
-    items.push({id:++uid,file:f,type:t,url:URL.createObjectURL(f),status:'queued'});
+    const item={id:++uid,file:f,type:t,url:URL.createObjectURL(f),status:'queued',backendId:null,processedId:null};
+    items.push(item);
+    validFiles.push({item,file:f});
   }
   showErr(bad.join(' '));
-  if(items.length){$('#app').classList.remove('hidden');schedule(0)}
+  if(items.length){$('#app').classList.remove('hidden');render();schedule(0)}
+
+  // If backend is active, upload to backend to register images
+  if(hasBackend && validFiles.length>0){
+    try{
+      const res=await window.PixitApi.uploadImages(validFiles.map(x=>x.file));
+      if(res&&res.images){
+        res.images.forEach((up,idx)=>{
+          if(validFiles[idx]&&up.uploadStatus==='SUCCESS'){
+            validFiles[idx].item.backendId=up.id;
+            validFiles[idx].item.w=up.width;
+            validFiles[idx].item.h=up.height;
+          }
+        });
+      }
+    }catch(err){
+      console.warn('Backend upload notice:', err.message);
+    }
+  }
 }
 const fi=$('#file');
 $('#pick').onclick=e=>{e.stopPropagation();fi.click()};
@@ -267,7 +309,53 @@ async function load(file){
   return new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>rej(new Error('Your browser couldn’t read this image.'));im.src=URL.createObjectURL(file)});
 }
 const enc=(c,t,q)=>new Promise(r=>c.toBlob(b=>r(b),t,q));
+
 async function compress(it){
+  // 1. Try Backend Sharp Compression
+  if(hasBackend && window.PixitApi){
+    try{
+      if(!it.backendId){
+        const upRes=await window.PixitApi.uploadImages([it.file]);
+        if(upRes&&upRes.images&&upRes.images[0]&&upRes.images[0].uploadStatus==='SUCCESS'){
+          it.backendId=upRes.images[0].id;
+        }
+      }
+      if(it.backendId){
+        const presetMap={balanced:'BALANCED',high:'HIGH_COMPRESSION',best:'BEST_QUALITY'};
+        const res=await window.PixitApi.compressImage(it.backendId,{
+          outputFormat:S.fmt==='original'?'original':S.fmt,
+          quality:S.q,
+          preset:presetMap[S.mode]||'BALANCED',
+          width:S.resize&&+S.w?+S.w:undefined,
+          height:S.resize&&+S.h?+S.h:undefined
+        });
+
+        // Fetch blob from server for comparison slider
+        const dlUrl=window.PixitApi.getDownloadUrl(res.downloadReference);
+        const imgBlob=await fetch(dlUrl).then(r=>r.blob());
+
+        if(it.out)URL.revokeObjectURL(it.out.url);
+        it.processedId=res.downloadReference;
+        it.w=res.original.width;
+        it.h=res.original.height;
+        it.out={
+          blob:imgBlob,
+          url:URL.createObjectURL(imgBlob),
+          w:res.optimized.width,
+          h:res.optimized.height,
+          size:res.optimized.size,
+          note:res.note||'',
+          name:res.optimized.filename
+        };
+        it.status='done';
+        return;
+      }
+    }catch(err){
+      console.warn('Backend compression failed, falling back to client canvas:', err.message);
+    }
+  }
+
+  // 2. Client-side Canvas Fallback
   const img=await load(it.file);it.w=img.width;it.h=img.height;
   let w=img.width,h=img.height;
   if(S.resize&&(+S.w||+S.h)){
@@ -336,6 +424,18 @@ document.addEventListener('click',async e=>{
   if(dl){const it=items.find(x=>x.id==dl.dataset.dl);save(it.out.name,it.out.blob);return}
   if(e.target.closest('#again'))reset();
   if(e.target.closest('#zip')){
+    // Try Backend ZIP generation if images were processed on backend
+    const processedIds=items.filter(i=>i.processedId).map(i=>i.processedId);
+    if(hasBackend && processedIds.length===items.length && window.PixitApi){
+      try{
+        const zipBlob=await window.PixitApi.downloadZip(processedIds);
+        save('pixit-images.zip',zipBlob);
+        return;
+      }catch(err){
+        console.warn('Backend ZIP download failed, falling back to client zip:', err.message);
+      }
+    }
+    // Client-side ZIP fallback
     const used={},files=[];
     for(const it of items.filter(i=>i.out)){
       let n=it.out.name;if(used[n]){const d=n.lastIndexOf('.');n=n.slice(0,d)+'-'+used[n]+n.slice(d)}used[it.out.name]=(used[it.out.name]||0)+1;
