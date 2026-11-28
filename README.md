@@ -1,30 +1,36 @@
-# Pixit 🖼️⚡
+<p align="center">
+  <img src="assets/logo.png" alt="Pixit Logo" width="260" />
+</p>
 
-> **Less weight. More pixels.**  
-> A playful, high-performance image compression and optimization platform powered by an Express/Sharp backend and a responsive, interactive frontend.
-
----
-
-## ✨ Features
-
-- **🚀 Sharp Compression Engine**: Enterprise-grade compression using Node.js & Sharp with multi-threaded libvips image processing.
-- **🎯 Multiple Formats**: Supports input and output for **JPEG**, **PNG**, **WebP**, and **AVIF** (with smart fallback and transparent PNG preservation).
-- **🎚️ Interactive Comparison Slider**: Compare the original image side-by-side with the compressed output before saving.
-- **⚡ Smart Presets & Quality Tuning**:
-  - `BALANCED`: Ideal trade-off between file size and perceptual quality
-  - `HIGH_COMPRESSION`: Aggressive size reduction for web publishing
-  - `BEST_QUALITY`: Maximum visual fidelity with clean details
-  - Custom quality slider (1–100%) and custom width/height resizing
-- **📦 Batch Compression & ZIP Streaming**: Process multiple images simultaneously with controlled concurrency and download a bundled `.zip` archive.
-- **🛡️ Intelligent File Safeguards**: Automatically prevents negative compression savings by retaining the original file if the output is larger.
-- **🔒 Privacy & Security First**: Magic-byte signature verification, path traversal prevention, rate limiting, and automated 1-hour temp file garbage collection.
-- **🌐 Dual-Engine Architecture**: Seamlessly connects to the Sharp backend API (`/api/v1`) or gracefully falls back to client-side HTML5 Canvas processing when offline.
+<p align="center">
+  <strong>Less weight. More pixels.</strong><br>
+  A high-performance image compression and optimization platform powered by Express, Sharp, and TypeScript.
+</p>
 
 ---
 
-## 🚀 Getting Started
+## Overview
 
-### 1. Run the Backend API:
+Pixit is an image compression tool designed to optimize image files without compromising visual quality. It features a Node.js/Sharp backend for high-throughput image processing and an interactive frontend with a before-and-after split comparison slider.
+
+## Features
+
+- **Multi-Format Support**: Compression and format conversion for JPEG, PNG, WebP, and AVIF.
+- **Sharp Processing Engine**: Fast, multi-threaded image transformation using libvips.
+- **Smart Presets**: Predefined configurations (`BALANCED`, `HIGH_COMPRESSION`, `BEST_QUALITY`) along with custom quality and dimension adjustments.
+- **Safeguard Optimization**: Detects and retains the original file if compression results in a larger file.
+- **Batch Processing & ZIP Export**: Parallel compression with controlled concurrency and archive generation.
+- **Interactive Comparison**: Side-by-side visual inspection of original and compressed results.
+- **Dual-Engine Architecture**: Operates against the Sharp backend API with automatic fallback to in-browser Canvas processing if offline.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or later)
+- npm or pnpm
+
+### 1. Run the Backend
 
 ```bash
 cd backend
@@ -32,47 +38,38 @@ npm install
 npm run dev
 ```
 
-The backend server starts on `http://localhost:5000` with API endpoints mounted at `http://localhost:5000/api/v1`.
+The API server runs on `http://localhost:5000` with endpoints available at `/api/v1`.
 
-### 2. Open the Frontend:
+### 2. Run the Frontend
 
-Open `index.html` in your browser, or let the backend serve it automatically at `http://localhost:5000`.
+Open `index.html` directly in your browser, or access it via `http://localhost:5000` when the backend server is running.
 
-The frontend navigation badge will indicate:
-- **`⚡ Sharp Engine (Active)`** when the backend is connected.
-- **`Browser Engine (Offline)`** with automatic Canvas fallback if the backend is stopped.
+## Testing
 
----
-
-## 🧪 Testing
-
-Execute the comprehensive Vitest integration test suite (covering uploads, Sharp compression, batch processing, ZIP streaming, and storage cleanup):
+Run the integration test suite:
 
 ```bash
 cd backend
 npm test
 ```
 
----
-
-## 📁 Repository Structure
+## Project Structure
 
 ```
 Pixit/
-├── index.html              # Frontend user interface & comparison slider
-├── api.js                  # Frontend API client for backend integration
-├── backend/                # Production-ready TypeScript / Express / Sharp backend
-│   ├── src/                # Controllers, services, routes, middleware, validators
-│   ├── storage/            # Temporary directories for originals, processed & archives
-│   ├── tests/              # Full Vitest integration test suite
-│   ├── .env.example
+├── assets/
+│   └── logo.png             # Project branding
+├── backend/
+│   ├── src/                 # Express, Sharp, controllers, and services
+│   ├── tests/               # Vitest integration tests
+│   ├── storage/             # Temporary staging storage
 │   ├── package.json
-│   └── README.md           # In-depth backend API documentation
+│   └── README.md            # Backend API documentation
+├── api.js                   # Client library for backend API communication
+├── index.html               # Frontend interface
 └── README.md
 ```
 
----
+## License
 
-## 📄 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+MIT License. See [LICENSE](LICENSE) for details.
