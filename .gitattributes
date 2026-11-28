@@ -1,8 +1,13 @@
-# Map all .ts files to TypeScript
+# Exclude HTML from repository code statistics
+*.html linguist-detectable=false
+*.html linguist-vendored=true
+
+# Force TypeScript language detection
 *.ts linguist-language=TypeScript
 *.ts linguist-detectable=true
-backend/** linguist-vendored=false
-backend/** linguist-detectable=true
+*.tsx linguist-language=TypeScript
+*.tsx linguist-detectable=true
 
-# Prevent single-file frontend HTML bundle from skewing stats to 100% HTML
-index.html linguist-detectable=false
+# Force JavaScript language detection
+*.js linguist-language=JavaScript
+*.js linguist-detectable=true
