@@ -1,0 +1,78 @@
+import cors from 'cors';
+import express, { Express } from 'express';
+import helmet from 'helmet';
+import path from 'path';
+import { pino } from 'pino';
+import { corsConfig } from './config/cors.js';
+import { env } from './config/env.js';
+import { errorHandler, notFoundHandler } from './middleware/error.middleware.js';
+import { apiRateLimiter } from './middleware/rate-limit.middleware.js';
+import { imageRoutes } from './routes/image.routes.js';
+import { jobRoutes } from './routes/job.routes.js';
+
+export const logger = pino({
+  level: env.LOG_LEVEL,
+  transport:
+    env.NODE_ENV === 'development'
+      ? {
+          target: 'pino-pretty',
+          options: { colorize: true }
+        }
+      : undefined
+});
+
+export function createApp(): Express {
+  const app = express();
+
+  // Security Headers
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
+      contentSecurityPolicy: false // Allow inline scripts in index.html when served
+    })
+  );
+
+  // CORS
+  app.use(cors(corsConfig));
+
+  // Body Parsing
+  app.use(express.json({ limit: '10mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+  // Serve existing frontend if running combined
+  const rootDir = path.resolve(process.cwd(), '..');
+  app.use(express.static(rootDir, { index: 'index.html' }));
+
+  // Health check endpoint
+  app.get('/health', (req, res) => {
+    res.status(200).json({
+      status: 'UP',
+      service: 'PIXIT Backend API',
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  app.get(`${env.API_PREFIX}/health`, (req, res) => {
+    res.status(200).json({
+      status: 'UP',
+      service: 'PIXIT Backend API',
+      version: '1.0.0',
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  // Apply rate limiter to API routes
+  app.use(env.API_PREFIX, apiRateLimiter);
+
+  // Mount API Routes
+  app.use(`${env.API_PREFIX}/images`, imageRoutes);
+  app.use(`${env.API_PREFIX}/jobs`, jobRoutes);
+
+  // 404 handler
+  app.use(notFoundHandler);
+
+  // Centralized Error handler
+  app.use(errorHandler);
+
+  return app;
+}
