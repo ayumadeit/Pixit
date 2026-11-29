@@ -65,10 +65,32 @@ h1{font-size:clamp(34px,6.4vw,66px);line-height:1.04;letter-spacing:-.035em;marg
 .arrow{display:block;margin:6px auto -4px;width:60px;height:56px}
 /* workspace */
 .ws{position:relative;margin:6px 0 0}
-.frame{position:absolute;inset:0;border:2.5px dashed var(--drop-border);border-radius:22px;filter:url(#rough);pointer-events:none;transition:border-color .2s,background .2s}
-.drop{position:relative;padding:44px 24px;text-align:center;border-radius:22px;background:var(--drop-bg);min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:background-color .25s ease,border-color .25s ease}
-.drop.over .frame,.ws.over .frame{border-color:var(--acc);animation:march .6s linear infinite;background:var(--acc-glow)}
-@keyframes march{to{stroke-dashoffset:12}}
+.drop{
+  position:relative;
+  padding:48px 24px;
+  text-align:center;
+  border-radius:22px;
+  border:2.5px dashed var(--drop-border);
+  background:var(--drop-bg);
+  min-height:300px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  cursor:pointer;
+  transition:border-color .2s ease,background-color .25s ease,box-shadow .2s ease,transform .2s ease;
+}
+.drop:hover{
+  border-color:var(--acc);
+  box-shadow:var(--frost-shadow);
+}
+.drop.over,.ws.over .drop{
+  border-color:var(--acc);
+  background:var(--acc-glow);
+  box-shadow:0 0 0 4px var(--acc-glow);
+  transform:scale(1.006);
+}
 .drop h2{margin:6px 0 0;font-size:26px;letter-spacing:-.02em}
 .drop .or{color:var(--mut);margin:0}
 .fmt{font-size:13px;color:var(--mut)}
@@ -157,10 +179,17 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 /* Winter Theme Special Aesthetic */
 [data-theme="winter"] .panel,
 [data-theme="winter"] .res,
-[data-theme="winter"] .drop,
 [data-theme="winter"] .item {
   border-color: rgba(56, 189, 248, 0.22);
-  box-shadow: 0 4px 24px rgba(4, 10, 20, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.08);
+  box-shadow: 0 4px 24px rgba(4, 10, 20, 0.45);
+}
+[data-theme="winter"] .drop {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow: 0 4px 20px rgba(4, 10, 20, 0.4), inset 0 0 40px rgba(56, 189, 248, 0.02);
+}
+[data-theme="winter"] .drop:hover {
+  border-color: var(--acc);
+  box-shadow: 0 8px 30px rgba(56, 189, 248, 0.16), 0 0 16px rgba(56, 189, 248, 0.2);
 }
 [data-theme="winter"] .note {
   color: #7dd3fc;
@@ -253,7 +282,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="flake" style="left:86%;font-size:12px;animation-duration:9.5s;animation-delay:2.4s">❆</div>
   <div class="flake" style="left:94%;font-size:16px;animation-duration:12.5s;animation-delay:0.8s">❄</div>
 </div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></svg>
 
 <div class="wrap">
 <nav aria-label="Main">
@@ -275,24 +303,24 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </nav>
 
 <header class="hero" id="top">
-  <svg class="doodle" style="left:2%;top:50px;width:46px" viewBox="0 0 40 40" fill="none" stroke="#202020" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 3c1 8 3 14 16 17-13 3-15 9-16 17-1-8-3-14-16-17 13-3 15-9 16-17z" fill="#F5D76E"/></svg>
-  <svg class="doodle d2" style="right:1%;top:70px;width:92px;animation-delay:-3s" viewBox="0 0 90 50" fill="none" stroke="#202020" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42c-9 1-16-5-14-12 2-6 9-8 14-5 1-9 12-14 21-9 6 3 8 8 8 11 9-3 18 3 16 11-1 5-6 6-10 6z"/></svg>
-  <svg class="doodle d2" style="left:12%;top:230px;width:26px;animation-delay:-5s" viewBox="0 0 30 30" fill="none" stroke="#526BFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3v24M3 15h24M7 7l16 16M23 7L7 23"/></svg>
+  <svg class="doodle" style="left:2%;top:50px;width:46px" viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M20 3c1 8 3 14 16 17-13 3-15 9-16 17-1-8-3-14-16-17 13-3 15-9 16-17z" fill="var(--yel)"/></svg>
+  <svg class="doodle d2" style="right:1%;top:70px;width:92px;animation-delay:-3s" viewBox="0 0 90 50" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 42c-9 1-16-5-14-12 2-6 9-8 14-5 1-9 12-14 21-9 6 3 8 8 8 11 9-3 18 3 16 11-1 5-6 6-10 6z"/></svg>
+  <svg class="doodle d2" style="left:12%;top:230px;width:26px;animation-delay:-5s" viewBox="0 0 30 30" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 3v24M3 15h24M7 7l16 16M23 7L7 23"/></svg>
   <span class="note hand">psst... your files are about to get smaller!</span>
   <h1>Your images deserve to travel light.</h1>
   <p class="sub">Compress, optimize and convert your images without sacrificing the details that matter.</p>
-  <svg class="arrow" viewBox="0 0 60 56" fill="none" stroke="#526BFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c-8 14 2 26 20 32M34 36l-12-3M34 36l-6 11"/></svg>
+  <svg class="arrow" viewBox="0 0 60 56" fill="none" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4c-8 14 2 26 20 32M34 36l-12-3M34 36l-6 11"/></svg>
 </header>
 
 <main id="compress">
   <div class="ws" id="ws">
-    <div class="frame"></div>
     <div class="drop" id="drop" tabindex="0" role="button" aria-label="Drop images here or browse files">
-      <svg class="illus" viewBox="0 0 170 100" fill="none" stroke="#202020" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M58 12l44 1 9 10 1 62-54 1z" fill="#fff"/><path d="M102 13l1 10 9 0"/>
-        <path d="M64 70l14-18 10 11 7-8 12 15z" fill="#F5D76E"/><circle cx="73" cy="36" r="5"/>
-        <path d="M10 50h30M32 42l8 8-8 8"/><path d="M160 50h-30M138 42l-8 8 8 8"/>
-        <path d="M22 20l3 8M26 18l-2 6M140 16l4 6M146 14l-3 7" stroke="#526BFF"/>
+      <svg class="illus" viewBox="0 0 170 100" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M58 12l44 1 9 10 1 62-54 1z" fill="var(--card)" stroke="var(--ink)"/><path d="M102 13l1 10 9 0" stroke="var(--ink)"/>
+        <path d="M64 70l14-18 10 11 7-8 12 15z" fill="var(--yel)" stroke="var(--ink)"/><circle cx="73" cy="36" r="5" fill="var(--yel)" stroke="var(--ink)"/>
+        <path d="M10 50h30M32 42l8 8-8 8" stroke="var(--acc)"/>
+        <path d="M160 50h-30M138 42l-8 8 8 8" stroke="var(--acc)"/>
+        <path d="M22 20l3 8M26 18l-2 6M140 16l4 6M146 14l-3 7" stroke="var(--yel)"/>
       </svg>
       <h2>Drop your images here</h2>
       <p class="or"><span class="hand" style="font-size:24px">Drop it here!</span> or browse your files</p>
