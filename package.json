@@ -1,0 +1,9 @@
+{
+  "name": "pixit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "High-performance image compression and optimization platform",
+  "scripts": {
+    "build": "echo \"Static build ready\""
+  }
+}
