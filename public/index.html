@@ -6,43 +6,36 @@
 <title>PIXIT — Less weight. More pixels.</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root, :root[data-theme="light"]{
-  color-scheme: light;
-  --bg:#FAF9F6;--card:#ffffff;--ink:#202020;--mut:#68655e;--acc:#526BFF;--acc-glow:rgba(82,107,255,.15);
-  --yel:#F5D76E;--ok:#3a8c57;--line:#E2DFD8;--err:#c4513d;--drop-bg:#fffefb;--drop-border:#b9b5aa;
-  --cmp-grid-1:#ecebe6;--cmp-grid-2:#f6f5f1;--tag-bg:rgba(32,32,32,.78);--btn-fg:#FAF9F6;
-  --frost-shadow:0 4px 20px rgba(0,0,0,.04);--winter-snow:none;--ember-particles:none;--mesh-opacity:0;
+:root, :root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#090609;--card:rgba(22, 12, 18, 0.76);--ink:#f8fafc;--mut:#a1a1aa;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.28);
+  --yel:#fbbf24;--ok:#34d399;--line:rgba(255,255,255,.09);--err:#f87171;--drop-bg:rgba(18, 9, 15, 0.68);--drop-border:rgba(244,63,94,.38);
+  --cmp-grid-1:#200c16;--cmp-grid-2:#13060e;--tag-bg:rgba(15,8,13,.9);--btn-fg:#ffffff;
+  --frost-shadow:0 10px 36px rgba(0,0,0,.6);--winter-snow:none;--mesh-opacity:0.95;
   --ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--hand:Caveat,"Segoe Print","Bradley Hand",cursive;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --bg:#121013;--card:#1c181f;--ink:#f2efe8;--mut:#a4a19a;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.25);
-  --yel:#fbbf24;--ok:#48bb78;--line:#2e242d;--err:#f56565;--drop-bg:#17131a;--drop-border:#45333f;
-  --cmp-grid-1:#251a23;--cmp-grid-2:#191118;--tag-bg:rgba(15,15,14,.88);--btn-fg:#ffffff;
-  --frost-shadow:0 6px 24px rgba(0,0,0,.45);--winter-snow:none;--ember-particles:none;--mesh-opacity:0.35;
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#FAF9F6;--card:#ffffff;--ink:#202020;--mut:#68655e;--acc:#e11d48;--acc-glow:rgba(225,29,72,.15);
+  --yel:#F5D76E;--ok:#3a8c57;--line:#E2DFD8;--err:#c4513d;--drop-bg:#fffefb;--drop-border:#b9b5aa;
+  --cmp-grid-1:#ecebe6;--cmp-grid-2:#f6f5f1;--tag-bg:rgba(32,32,32,.78);--btn-fg:#FAF9F6;
+  --frost-shadow:0 4px 20px rgba(0,0,0,.04);--winter-snow:none;--mesh-opacity:0;
 }
 :root[data-theme="winter"]{
   color-scheme: dark;
   --bg:#081120;--card:#0e1e38;--ink:#eef6ff;--mut:#85a6cb;--acc:#38bdf8;--acc-glow:rgba(56,189,248,.28);
   --yel:#7dd3fc;--ok:#34d399;--line:#1b3558;--err:#fb7185;--drop-bg:#0c1a32;--drop-border:#2a4c78;
   --cmp-grid-1:#152844;--cmp-grid-2:#0d1c31;--tag-bg:rgba(8,17,32,.88);--btn-fg:#081120;
-  --frost-shadow:0 8px 32px rgba(56,189,248,.12);--winter-snow:block;--ember-particles:none;--mesh-opacity:0;
-}
-:root[data-theme="crimson"]{
-  color-scheme: dark;
-  --bg:#080406;--card:rgba(22,9,16,.75);--ink:#fff1f2;--mut:#fda4af;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.38);
-  --yel:#fb923c;--ok:#34d399;--line:rgba(244,63,94,.22);--err:#fb7185;--drop-bg:rgba(18,7,14,.68);--drop-border:rgba(244,63,94,.4);
-  --cmp-grid-1:#220914;--cmp-grid-2:#14040c;--tag-bg:rgba(18,5,12,.92);--btn-fg:#ffffff;
-  --frost-shadow:0 10px 36px rgba(244,63,94,.22);--winter-snow:none;--ember-particles:block;--mesh-opacity:0.95;
+  --frost-shadow:0 8px 32px rgba(56,189,248,.12);--winter-snow:block;--mesh-opacity:0;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="winter"]):not([data-theme="crimson"]){
+  :root:not([data-theme="light"]):not([data-theme="winter"]){
     color-scheme: dark;
-    --bg:#080406;--card:rgba(22,9,16,.75);--ink:#fff1f2;--mut:#fda4af;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.38);
-    --yel:#fb923c;--ok:#34d399;--line:rgba(244,63,94,.22);--err:#fb7185;--drop-bg:rgba(18,7,14,.68);--drop-border:rgba(244,63,94,.4);
-    --cmp-grid-1:#220914;--cmp-grid-2:#14040c;--tag-bg:rgba(18,5,12,.92);--btn-fg:#ffffff;
-    --frost-shadow:0 10px 36px rgba(244,63,94,.22);--winter-snow:none;--ember-particles:block;--mesh-opacity:0.95;
+    --bg:#090609;--card:rgba(22, 12, 18, 0.76);--ink:#f8fafc;--mut:#a1a1aa;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.28);
+    --yel:#fbbf24;--ok:#34d399;--line:rgba(255,255,255,.09);--err:#f87171;--drop-bg:rgba(18, 9, 15, 0.68);--drop-border:rgba(244,63,94,.38);
+    --cmp-grid-1:#200c16;--cmp-grid-2:#13060e;--tag-bg:rgba(15,8,13,.9);--btn-fg:#ffffff;
+    --frost-shadow:0 10px 36px rgba(0,0,0,.6);--winter-snow:none;--mesh-opacity:0.95;
   }
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -212,47 +205,58 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
 }
 
-/* Crimson Obsidian Special Aesthetic */
-[data-theme="crimson"] .panel,
-[data-theme="crimson"] .res,
-[data-theme="crimson"] .item {
+/* Dark Mode Premium Glassmorphism & Gradient Accents */
+:root[data-theme="dark"] .panel,
+:root[data-theme="dark"] .res,
+:root[data-theme="dark"] .item,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .panel,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .res,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .item {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-color: rgba(244, 63, 94, 0.24);
+  border-color: rgba(244, 63, 94, 0.22);
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(225, 29, 72, 0.08);
 }
-[data-theme="crimson"] .drop {
+:root[data-theme="dark"] .drop,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .drop {
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-color: rgba(244, 63, 94, 0.38);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(244, 63, 94, 0.05);
 }
-[data-theme="crimson"] .drop:hover {
+:root[data-theme="dark"] .drop:hover,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .drop:hover {
   border-color: var(--acc);
   box-shadow: 0 12px 38px rgba(244, 63, 94, 0.25), 0 0 24px rgba(244, 63, 94, 0.35);
 }
-[data-theme="crimson"] .note {
+:root[data-theme="dark"] .note,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .note {
   color: #fda4af;
   text-shadow: 0 0 14px rgba(244, 63, 94, 0.5);
 }
-[data-theme="crimson"] h1 {
+:root[data-theme="dark"] h1,
+:root:not([data-theme="light"]):not([data-theme="winter"]) h1 {
   background: linear-gradient(135deg, #ffffff 20%, #fecdd3 60%, #f43f5e 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-[data-theme="crimson"] .cmp .handle::after {
+:root[data-theme="dark"] .cmp .handle::after,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .cmp .handle::after {
   background: var(--acc);
   box-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
 }
-[data-theme="crimson"] .btn.acc {
+:root[data-theme="dark"] .btn.acc,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .btn.acc {
   background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
   border-color: #f43f5e;
   box-shadow: 0 0 22px rgba(244, 63, 94, 0.45);
 }
-[data-theme="crimson"] .btn.acc:hover {
+:root[data-theme="dark"] .btn.acc:hover,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .btn.acc:hover {
   box-shadow: 0 0 30px rgba(244, 63, 94, 0.75), 3px 3px 0 #fff;
 }
-[data-theme="crimson"] .doodle {
+:root[data-theme="dark"] .doodle,
+:root:not([data-theme="light"]):not([data-theme="winter"]) .doodle {
   filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.45));
 }
 
@@ -341,33 +345,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   100% { transform: translate(-60%, -40%) scale(1.05); }
 }
 
-/* Atmospheric Floating Embers for Crimson Theme */
-.ember-container {
-  display: var(--ember-particles, none);
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 998;
-}
-.ember {
-  position: absolute;
-  bottom: -20px;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #fb7185;
-  box-shadow: 0 0 10px #f43f5e, 0 0 20px #e11d48;
-  animation: ember-float linear infinite;
-  opacity: 0;
-}
-@keyframes ember-float {
-  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
-  15% { opacity: 0.95; }
-  85% { opacity: 0.75; }
-  100% { transform: translateY(-105vh) translateX(45px) scale(1.4); opacity: 0; }
-}
-
 /* Atmospheric Winter Snowfall */
 .snow-container {
   display: var(--winter-snow, none);
@@ -440,16 +417,6 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="mesh-blob blob-4"></div>
   <div class="mesh-blob blob-center"></div>
 </div>
-<div class="ember-container" id="embers" aria-hidden="true">
-  <div class="ember" style="left:7%;animation-duration:8s;animation-delay:0s"></div>
-  <div class="ember" style="left:18%;animation-duration:11s;animation-delay:2.1s"></div>
-  <div class="ember" style="left:29%;animation-duration:7.5s;animation-delay:4.5s"></div>
-  <div class="ember" style="left:44%;animation-duration:12s;animation-delay:1.2s"></div>
-  <div class="ember" style="left:58%;animation-duration:9s;animation-delay:3.7s"></div>
-  <div class="ember" style="left:71%;animation-duration:10s;animation-delay:0.5s"></div>
-  <div class="ember" style="left:82%;animation-duration:8.5s;animation-delay:4s"></div>
-  <div class="ember" style="left:92%;animation-duration:11.5s;animation-delay:2s"></div>
-</div>
 <div class="snow-container" id="snow" aria-hidden="true">
   <div class="flake" style="left:4%;font-size:15px;animation-duration:11s;animation-delay:0s">❄</div>
   <div class="flake" style="left:12%;font-size:18px;animation-duration:14s;animation-delay:3.2s">❅</div>
@@ -472,10 +439,9 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="links">
     <span class="pill" id="engine-status">🔍 Detecting backend...</span>
     <div class="theme-switch" role="radiogroup" aria-label="Appearance theme">
-      <button type="button" class="thm-btn" data-theme-set="crimson" title="Crimson Obsidian mode (Moving Gradients)" aria-label="Crimson theme" aria-checked="false">🔥<span class="t-txt">Crimson</span></button>
+      <button type="button" class="thm-btn" data-theme-set="dark" title="Dark mode" aria-label="Dark theme" aria-checked="false">🌙<span class="t-txt">Dark</span></button>
       <button type="button" class="thm-btn" data-theme-set="winter" title="Winter Frost mode" aria-label="Winter theme" aria-checked="false">❄️<span class="t-txt">Winter</span></button>
       <button type="button" class="thm-btn" data-theme-set="light" title="Light mode" aria-label="Light theme" aria-checked="false">☀️<span class="t-txt">Light</span></button>
-      <button type="button" class="thm-btn" data-theme-set="dark" title="Dark mode" aria-label="Dark theme" aria-checked="false">🌙<span class="t-txt">Dark</span></button>
     </div>
     <a href="#compress">Compress</a><a href="#how">How it works</a><a class="opt" href="#about">About</a>
     <a class="creator" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="Creator on LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg><span class="cl">Creator</span></a>
@@ -551,26 +517,19 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 (()=>{
 // Theme Management
 function initTheme(){
-  let saved = localStorage.getItem('pixit-theme-v2');
-  if(!saved){
-    saved = 'crimson';
-    try{ localStorage.setItem('pixit-theme-v2', 'crimson'); }catch(_){}
-  }
+  let saved = localStorage.getItem('pixit-theme') || 'dark';
+  if(saved === 'crimson') saved = 'dark';
   setTheme(saved);
   document.querySelectorAll('.thm-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      const t = btn.getAttribute('data-theme-set');
-      setTheme(t);
-      try{ localStorage.setItem('pixit-theme-v2', t); }catch(_){}
+      setTheme(btn.getAttribute('data-theme-set'));
     });
   });
 }
 function setTheme(t){
+  if(t === 'crimson') t = 'dark';
   document.documentElement.setAttribute('data-theme',t);
-  try{
-    localStorage.setItem('pixit-theme',t);
-    localStorage.setItem('pixit-theme-v2',t);
-  }catch(_){}
+  try{ localStorage.setItem('pixit-theme',t); }catch(_){}
   document.querySelectorAll('.thm-btn').forEach(b=>{
     b.setAttribute('aria-checked',b.getAttribute('data-theme-set')===t?'true':'false');
   });

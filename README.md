@@ -29,11 +29,10 @@ Pixit is an image compression tool designed to optimize image files without comp
 - **Safeguard Optimization**: Detects and retains the original file if compression results in a larger file.
 - **Batch Processing & ZIP Export**: Parallel compression with controlled concurrency and archive generation.
 - **Interactive Comparison**: Side-by-side visual inspection of original and compressed results.
-- **Quad-Theme Appearance System**:
-  - 🔥 **Crimson Obsidian**: Animated multi-layered fluid gradient mesh with floating ruby/amber embers and frosted glassmorphic cards.
+- **Aesthetic Appearance System**:
+  - 🌙 **Dark Mode (Signature)**: Deep obsidian night mode with animated red-black fluid gradient mesh, frosted glassmorphism, and ruby-rose glow accents.
   - ❄️ **Winter Frost**: Atmospheric glacial cyan aesthetic with cascading CSS snowfall particle animations.
   - ☀️ **Light Mode**: Clean, warm editorial aesthetic with high contrast and subtle parchment warmth.
-  - 🌙 **Dark Mode**: Deep charcoal night mode with ambient glow and crisp contrast.
 - **Dual-Engine Architecture**: Operates against the Sharp backend API with automatic fallback to in-browser Canvas processing if offline.
 
 ## Getting Started
