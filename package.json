@@ -1,11 +1,14 @@
 {
   "name": "pixit",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "High-performance image compression and optimization platform",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "build": "node -e \"console.log('Pixit build ready')\""
+    "build": "node -e \"console.log('Pixit build ready')\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "build:backend": "npm --prefix backend run build",
+    "test:backend": "npm --prefix backend test"
   }
 }
