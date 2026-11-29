@@ -8,11 +8,18 @@
 </p>
 
 <p align="center">
+  <a href="https://trypixit.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/Deployed%20on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Deployed on Vercel" />
+  </a>
   <img src="https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white" alt="Express" />
   <img src="https://img.shields.io/badge/Sharp-99CC00?style=flat-square&logo=sharp&logoColor=white" alt="Sharp" />
   <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License" />
+</p>
+
+<p align="center">
+  <a href="https://trypixit.vercel.app"><strong>🌐 Live Web App: trypixit.vercel.app</strong></a>
 </p>
 
 ---
@@ -82,6 +89,15 @@ Pixit/
 └── README.md
 ```
 
-## License
+## Deployment
 
-MIT License. See [LICENSE](LICENSE) for details.
+Pixit is deployed and hosted on **Vercel** with continuous deployment from the `main` branch:
+- **Production URL**: [https://trypixit.vercel.app](https://trypixit.vercel.app)
+
+## License & Copyright
+
+Distributed under the MIT License. See [LICENSE](LICENSE) for details.
+
+Copyright © 2026 [ayumadeit](https://github.com/ayumadeit). All rights reserved.
+
+> *PIXIT is an independent open-source project built for private, client-side and high-performance image compression.*
