@@ -10,6 +10,7 @@ import { errorHandler, notFoundHandler } from './middleware/error.middleware.js'
 import { apiRateLimiter } from './middleware/rate-limit.middleware.js';
 import { imageRoutes } from './routes/image.routes.js';
 import { jobRoutes } from './routes/job.routes.js';
+import { ensureStorageDirectoriesSync } from './utils/file-utils.js';
 
 export const logger = pino({
   level: env.LOG_LEVEL,
@@ -23,6 +24,9 @@ export const logger = pino({
 });
 
 export function createApp(): Express {
+  // Ensure writable storage directories exist (e.g. /tmp/storage on Vercel)
+  ensureStorageDirectoriesSync();
+
   const app = express();
 
   // Security Headers

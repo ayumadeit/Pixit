@@ -20,7 +20,7 @@ const envSchema = z.object({
   MAX_FILES_PER_REQUEST: z.coerce.number().default(20),
 
   // Storage
-  STORAGE_ROOT: z.string().default('./storage'),
+  STORAGE_ROOT: z.string().default(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME ? '/tmp/storage' : './storage'),
   TEMP_FILE_EXPIRATION_MS: z.coerce.number().default(60 * 60 * 1000), // 1 hour
   CLEANUP_INTERVAL_MS: z.coerce.number().default(10 * 60 * 1000), // 10 mins
 

@@ -373,7 +373,12 @@ async function compress(it){
   if(!blob)throw new Error('Encoding failed.');
   if(blob.type!==want){note=(want==='image/avif'?'AVIF':want.split('/')[1].toUpperCase())+' encoding isn’t supported in this browser, so it was saved as '+(blob.type.split('/')[1]||'PNG').toUpperCase()+'.'}
   const same=blob.type===it.type&&w===img.width&&h===img.height;
-  if(same&&blob.size>=it.file.size){blob=it.file;note='Already well optimized, so the original was kept.'}
+  if(same&&blob.size>=it.file.size){
+    blob=it.file;
+    note=it.type==='image/png'
+      ?'PNG preserves lossless quality. Select WebP or AVIF above for up to 90% compression!'
+      :'Already well optimized, so the original was kept.';
+  }
   else if(blob.size>=it.file.size&&!S.resize&&S.fmt==='original'){}
   if(it.out)URL.revokeObjectURL(it.out.url);
   const ext=EXT[blob.type]||'png';

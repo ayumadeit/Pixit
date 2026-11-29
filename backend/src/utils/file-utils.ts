@@ -1,3 +1,4 @@
+import fsSync from 'fs';
 import fs from 'fs/promises';
 import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
@@ -27,6 +28,17 @@ export const FORMAT_TO_MIME: Record<SupportedFormat, string> = {
   webp: 'image/webp',
   avif: 'image/avif'
 };
+
+/**
+ * Ensures storage directories exist synchronously
+ */
+export function ensureStorageDirectoriesSync(): void {
+  try {
+    fsSync.mkdirSync(storageConfig.originals, { recursive: true });
+    fsSync.mkdirSync(storageConfig.processed, { recursive: true });
+    fsSync.mkdirSync(storageConfig.archives, { recursive: true });
+  } catch (_) {}
+}
 
 /**
  * Ensures storage directories exist

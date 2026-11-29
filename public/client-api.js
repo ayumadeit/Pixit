@@ -7,15 +7,20 @@ const getApiBase = () => {
   if (typeof window !== 'undefined' && window.PIXIT_API_URL) {
     return window.PIXIT_API_URL.replace(/\/+$/, '');
   }
-  // If running from same origin as server (e.g. localhost:5000)
-  if (typeof window !== 'undefined' && window.location.port === '5000') {
-    return `${window.location.origin}/api/v1`;
+  // When running in the browser on live domains (Vercel, custom domain) or same-origin port 5000
+  if (typeof window !== 'undefined') {
+    if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+      return `${window.location.origin}/api/v1`;
+    }
+    if (window.location.port === '5000') {
+      return `${window.location.origin}/api/v1`;
+    }
   }
-  // Default to localhost:5000 backend
+  // Default to localhost:5000 backend for local dev
   return 'http://localhost:5000/api/v1';
 };
 
-export const PixitApi = {
+const PixitApi = {
   baseUrl: getApiBase(),
 
   /**
@@ -23,7 +28,7 @@ export const PixitApi = {
    */
   async checkHealth() {
     try {
-      const res = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(2500) });
+      const res = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(3000) });
       if (!res.ok) return false;
       const data = await res.json();
       return data.status === 'UP';
@@ -148,7 +153,10 @@ export const PixitApi = {
   }
 };
 
-// Make available globally if loaded via script tag
+// Make available globally in browser or node
 if (typeof window !== 'undefined') {
   window.PixitApi = PixitApi;
+}
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { PixitApi };
 }
