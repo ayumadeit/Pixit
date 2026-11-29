@@ -407,6 +407,72 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   .thm-btn { padding: 4px 7px; font-size: 13px; }
   .theme-switch { padding: 2px; }
 }
+
+/* Privacy Modal */
+dialog.modal {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0;
+  max-width: 580px;
+  width: 90vw;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+dialog.modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.modal-box {
+  padding: 24px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--mut);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: color .15s ease, background-color .15s ease;
+}
+.modal-close:hover {
+  color: var(--ink);
+  background: var(--acc-glow);
+}
+.modal-body {
+  padding: 16px 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--mut);
+  max-height: 65vh;
+  overflow-y: auto;
+}
+.modal-body h4 {
+  margin: 16px 0 6px;
+  font-size: 15px;
+  color: var(--ink);
+}
+.modal-body p {
+  margin: 0 0 10px;
+}
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
 </style>
 </head>
 <body>
@@ -509,13 +575,43 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 <footer><div class="wrap"><div class="row">
   <a class="logo" href="#top" style="font-size:17px"><svg width="20" height="20" viewBox="0 0 26 26" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" fill="none"><rect x="2" y="2" width="9" height="9" fill="#526BFF"/><rect x="14" y="2" width="9" height="9"/><rect x="2" y="14" width="9" height="9"/><rect x="14" y="14" width="9" height="9" fill="#F5D76E"/></g></svg>pixit.</a>
   <span>Made with pixels and a little imagination.</span>
-  <nav aria-label="Footer"><a href="#about">About</a><a href="#" onclick="return false">Privacy</a><a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#privacy" data-open-privacy>Privacy</a><a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
 </div>
 <div style="margin:16px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mut)">
   <p style="margin:0">© 2026 <a href="https://github.com/ayumadeit" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:2px">ayumadeit</a>. All rights reserved.</p>
   <p style="margin:0">PIXIT is an independent project built for private, client-side & high-performance image compression.</p>
 </div>
 </div></footer>
+
+<dialog id="privacy-modal" class="modal" aria-labelledby="privacy-title">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:10px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3 id="privacy-title" style="margin:0;font-size:20px;letter-spacing:-.02em">Privacy Policy</h3>
+      </div>
+      <button type="button" class="modal-close" id="close-privacy" aria-label="Close privacy modal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Your privacy is the core architecture of PIXIT.</strong> We believe image optimization should never compromise your personal media or harvest your data.</p>
+      
+      <h4>1. Zero Data Collection & Retention</h4>
+      <p>When running in <em>Browser Engine</em> mode, your images never leave your local device. Compression, resizing, and format conversion occur strictly in-memory using your browser's Canvas API.</p>
+
+      <h4>2. Ephemeral Processing</h4>
+      <p>When utilizing the optional high-speed Sharp engine, image files are processed transiently in temporary volatile storage (<code>/tmp</code>) and wiped automatically. We do not inspect, log, share, or store your original or converted media.</p>
+
+      <h4>3. No Tracking & No Cookies</h4>
+      <p>PIXIT does not use tracking cookies, analytics trackers, advertising beacons, or third-party profiling. Appearance preferences (such as your chosen theme) are saved solely in your browser's local storage.</p>
+
+      <h4>4. Open Source & Independent</h4>
+      <p>PIXIT is an independent open-source project created by <a href="https://github.com/ayumadeit" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:600">ayumadeit</a>. You can inspect the entire code, verify our privacy guarantees, and self-host via <a href="https://github.com/ayumadeit/Pixit" target="_blank" rel="noopener noreferrer" style="color:var(--acc);font-weight:600">GitHub</a>.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn acc sm" id="close-privacy-btn">Understood</button>
+    </div>
+  </div>
+</dialog>
 
 <script src="client-api.js"></script>
 <script>
@@ -540,6 +636,20 @@ function setTheme(t){
   });
 }
 initTheme();
+
+// Privacy Modal Handling
+const privacyModal=$('#privacy-modal');
+function openPrivacy(e){if(e)e.preventDefault();if(privacyModal&&typeof privacyModal.showModal==='function')privacyModal.showModal()}
+function closePrivacy(){if(privacyModal&&typeof privacyModal.close==='function')privacyModal.close()}
+document.querySelectorAll('[data-open-privacy], a[href="#privacy"]').forEach(el=>{
+  el.addEventListener('click',openPrivacy);
+});
+const closePrivacyX=$('#close-privacy'),closePrivacyBtn=$('#close-privacy-btn');
+if(closePrivacyX)closePrivacyX.addEventListener('click',closePrivacy);
+if(closePrivacyBtn)closePrivacyBtn.addEventListener('click',closePrivacy);
+if(privacyModal){
+  privacyModal.addEventListener('click',e=>{if(e.target===privacyModal)closePrivacy()});
+}
 
 const $=s=>document.querySelector(s),MAX=50*1048576;
 const OK=['image/jpeg','image/png','image/webp','image/avif'];
