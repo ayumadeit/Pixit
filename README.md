@@ -73,7 +73,7 @@ Pixit/
 │   ├── storage/             # Temporary staging storage
 │   ├── package.json
 │   └── README.md            # Backend API documentation
-├── api.js                   # Client library for backend API communication
+├── client-api.js            # Client library for backend API communication
 ├── index.html               # Frontend interface
 └── README.md
 ```
