@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express, { Express } from 'express';
+import fs from 'fs';
 import helmet from 'helmet';
 import path from 'path';
 import { pino } from 'pino';
@@ -39,9 +40,37 @@ export function createApp(): Express {
   app.use(express.json({ limit: '10mb' }));
   app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-  // Serve existing frontend if running combined
-  const rootDir = path.resolve(process.cwd(), '..');
-  app.use(express.static(rootDir, { index: 'index.html' }));
+  // Serve existing frontend if running combined or on Vercel
+  const staticRoots = [
+    process.cwd(),
+    path.join(process.cwd(), 'public'),
+    path.resolve(process.cwd(), '..'),
+    path.resolve(process.cwd(), '..', 'public')
+  ];
+
+  for (const root of staticRoots) {
+    try {
+      if (fs.existsSync(root)) {
+        app.use(express.static(root, { index: 'index.html' }));
+      }
+    } catch (_) {}
+  }
+
+  // Explicit root handler for single-page application
+  app.get(['/', '/index.html'], (req, res, next) => {
+    const candidates = [
+      path.join(process.cwd(), 'public', 'index.html'),
+      path.join(process.cwd(), 'index.html'),
+      path.resolve(process.cwd(), '..', 'public', 'index.html'),
+      path.resolve(process.cwd(), '..', 'index.html')
+    ];
+    for (const p of candidates) {
+      if (fs.existsSync(p)) {
+        return res.sendFile(path.resolve(p));
+      }
+    }
+    next();
+  });
 
   // Health check endpoint
   app.get('/health', (req, res) => {
@@ -76,3 +105,14 @@ export function createApp(): Express {
 
   return app;
 }
+
+const defaultApp = createApp();
+export default defaultApp;
+
+// Compatibility for Vercel Serverless Function loader
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = defaultApp;
+  (module.exports as any).default = defaultApp;
+}
+
+
