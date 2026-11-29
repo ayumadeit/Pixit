@@ -29,6 +29,7 @@ Pixit is an image compression tool designed to optimize image files without comp
 - **Safeguard Optimization**: Detects and retains the original file if compression results in a larger file.
 - **Batch Processing & ZIP Export**: Parallel compression with controlled concurrency and archive generation.
 - **Interactive Comparison**: Side-by-side visual inspection of original and compressed results.
+- **Triple Theme Support**: Features an atmospheric **Winter Frost** theme with snowfall animation, a crisp **Light Mode**, and sleek **Dark Mode** with local storage persistence.
 - **Dual-Engine Architecture**: Operates against the Sharp backend API with automatic fallback to in-browser Canvas processing if offline.
 
 ## Getting Started
