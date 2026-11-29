@@ -11,31 +11,38 @@
   --bg:#FAF9F6;--card:#ffffff;--ink:#202020;--mut:#68655e;--acc:#526BFF;--acc-glow:rgba(82,107,255,.15);
   --yel:#F5D76E;--ok:#3a8c57;--line:#E2DFD8;--err:#c4513d;--drop-bg:#fffefb;--drop-border:#b9b5aa;
   --cmp-grid-1:#ecebe6;--cmp-grid-2:#f6f5f1;--tag-bg:rgba(32,32,32,.78);--btn-fg:#FAF9F6;
-  --frost-shadow:0 4px 20px rgba(0,0,0,.04);--winter-snow:none;
+  --frost-shadow:0 4px 20px rgba(0,0,0,.04);--winter-snow:none;--ember-particles:none;--mesh-opacity:0;
   --ui:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--hand:Caveat,"Segoe Print","Bradley Hand",cursive;
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#1a1917;--card:#242320;--ink:#f2efe8;--mut:#a4a19a;--acc:#7a8dff;--acc-glow:rgba(122,141,255,.2);
-  --yel:#ffd166;--ok:#48bb78;--line:#383632;--err:#f56565;--drop-bg:#201f1c;--drop-border:#4d4a43;
-  --cmp-grid-1:#2c2a27;--cmp-grid-2:#1f1e1b;--tag-bg:rgba(15,15,14,.88);--btn-fg:#1a1917;
-  --frost-shadow:0 6px 24px rgba(0,0,0,.3);--winter-snow:none;
+  --bg:#121013;--card:#1c181f;--ink:#f2efe8;--mut:#a4a19a;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.25);
+  --yel:#fbbf24;--ok:#48bb78;--line:#2e242d;--err:#f56565;--drop-bg:#17131a;--drop-border:#45333f;
+  --cmp-grid-1:#251a23;--cmp-grid-2:#191118;--tag-bg:rgba(15,15,14,.88);--btn-fg:#ffffff;
+  --frost-shadow:0 6px 24px rgba(0,0,0,.45);--winter-snow:none;--ember-particles:none;--mesh-opacity:0.35;
 }
 :root[data-theme="winter"]{
   color-scheme: dark;
   --bg:#081120;--card:#0e1e38;--ink:#eef6ff;--mut:#85a6cb;--acc:#38bdf8;--acc-glow:rgba(56,189,248,.28);
   --yel:#7dd3fc;--ok:#34d399;--line:#1b3558;--err:#fb7185;--drop-bg:#0c1a32;--drop-border:#2a4c78;
   --cmp-grid-1:#152844;--cmp-grid-2:#0d1c31;--tag-bg:rgba(8,17,32,.88);--btn-fg:#081120;
-  --frost-shadow:0 8px 32px rgba(56,189,248,.12);--winter-snow:block;
+  --frost-shadow:0 8px 32px rgba(56,189,248,.12);--winter-snow:block;--ember-particles:none;--mesh-opacity:0;
+}
+:root[data-theme="crimson"]{
+  color-scheme: dark;
+  --bg:#080406;--card:rgba(22,9,16,.75);--ink:#fff1f2;--mut:#fda4af;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.38);
+  --yel:#fb923c;--ok:#34d399;--line:rgba(244,63,94,.22);--err:#fb7185;--drop-bg:rgba(18,7,14,.68);--drop-border:rgba(244,63,94,.4);
+  --cmp-grid-1:#220914;--cmp-grid-2:#14040c;--tag-bg:rgba(18,5,12,.92);--btn-fg:#ffffff;
+  --frost-shadow:0 10px 36px rgba(244,63,94,.22);--winter-snow:none;--ember-particles:block;--mesh-opacity:0.95;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="winter"]){
+  :root:not([data-theme="light"]):not([data-theme="dark"]):not([data-theme="winter"]):not([data-theme="crimson"]){
     color-scheme: dark;
-    --bg:#1a1917;--card:#242320;--ink:#f2efe8;--mut:#a4a19a;--acc:#7a8dff;--acc-glow:rgba(122,141,255,.2);
-    --yel:#ffd166;--ok:#48bb78;--line:#383632;--err:#f56565;--drop-bg:#201f1c;--drop-border:#4d4a43;
-    --cmp-grid-1:#2c2a27;--cmp-grid-2:#1f1e1b;--tag-bg:rgba(15,15,14,.88);--btn-fg:#1a1917;
-    --frost-shadow:0 6px 24px rgba(0,0,0,.3);--winter-snow:none;
+    --bg:#080406;--card:rgba(22,9,16,.75);--ink:#fff1f2;--mut:#fda4af;--acc:#f43f5e;--acc-glow:rgba(244,63,94,.38);
+    --yel:#fb923c;--ok:#34d399;--line:rgba(244,63,94,.22);--err:#fb7185;--drop-bg:rgba(18,7,14,.68);--drop-border:rgba(244,63,94,.4);
+    --cmp-grid-1:#220914;--cmp-grid-2:#14040c;--tag-bg:rgba(18,5,12,.92);--btn-fg:#ffffff;
+    --frost-shadow:0 10px 36px rgba(244,63,94,.22);--winter-snow:none;--ember-particles:block;--mesh-opacity:0.95;
   }
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
@@ -205,6 +212,162 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
 }
 
+/* Crimson Obsidian Special Aesthetic */
+[data-theme="crimson"] .panel,
+[data-theme="crimson"] .res,
+[data-theme="crimson"] .item {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(244, 63, 94, 0.24);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.6), 0 0 24px rgba(225, 29, 72, 0.08);
+}
+[data-theme="crimson"] .drop {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(244, 63, 94, 0.38);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 0 60px rgba(244, 63, 94, 0.05);
+}
+[data-theme="crimson"] .drop:hover {
+  border-color: var(--acc);
+  box-shadow: 0 12px 38px rgba(244, 63, 94, 0.25), 0 0 24px rgba(244, 63, 94, 0.35);
+}
+[data-theme="crimson"] .note {
+  color: #fda4af;
+  text-shadow: 0 0 14px rgba(244, 63, 94, 0.5);
+}
+[data-theme="crimson"] h1 {
+  background: linear-gradient(135deg, #ffffff 20%, #fecdd3 60%, #f43f5e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+[data-theme="crimson"] .cmp .handle::after {
+  background: var(--acc);
+  box-shadow: 0 0 18px rgba(244, 63, 94, 0.75);
+}
+[data-theme="crimson"] .btn.acc {
+  background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+  border-color: #f43f5e;
+  box-shadow: 0 0 22px rgba(244, 63, 94, 0.45);
+}
+[data-theme="crimson"] .btn.acc:hover {
+  box-shadow: 0 0 30px rgba(244, 63, 94, 0.75), 3px 3px 0 #fff;
+}
+[data-theme="crimson"] .doodle {
+  filter: drop-shadow(0 0 10px rgba(244, 63, 94, 0.45));
+}
+
+/* Atmospheric Red & Black Fluid Gradient Mesh Background */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--mesh-opacity, 0);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  background: radial-gradient(circle at 50% 15%, #19050d 0%, #0a0307 55%, #040103 100%);
+}
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(85px);
+  will-change: transform;
+}
+.blob-1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(225, 29, 72, 0.58) 0%, rgba(159, 18, 57, 0.3) 50%, transparent 72%);
+  top: -120px;
+  left: 18%;
+  animation: mesh-drift-1 22s ease-in-out infinite alternate;
+}
+.blob-2 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(244, 63, 94, 0.48) 0%, rgba(136, 19, 55, 0.25) 55%, transparent 75%);
+  top: 32%;
+  right: -80px;
+  animation: mesh-drift-2 26s ease-in-out infinite alternate;
+}
+.blob-3 {
+  width: 760px;
+  height: 760px;
+  background: radial-gradient(circle, rgba(190, 18, 60, 0.44) 0%, rgba(76, 5, 25, 0.32) 50%, transparent 72%);
+  bottom: -160px;
+  left: 14%;
+  animation: mesh-drift-3 29s ease-in-out infinite alternate;
+}
+.blob-4 {
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(251, 113, 133, 0.38) 0%, rgba(159, 18, 57, 0.2) 60%, transparent 75%);
+  top: 16%;
+  left: -120px;
+  animation: mesh-drift-4 21s ease-in-out infinite alternate;
+}
+.blob-center {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, rgba(249, 115, 22, 0.26) 0%, rgba(225, 29, 72, 0.18) 50%, transparent 70%);
+  top: 50%;
+  left: 48%;
+  transform: translate(-50%, -50%);
+  animation: mesh-drift-center 18s ease-in-out infinite alternate;
+}
+
+@keyframes mesh-drift-1 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(140px, 90px) scale(1.15) rotate(45deg); }
+  100% { transform: translate(-80px, 160px) scale(0.9) rotate(90deg); }
+}
+@keyframes mesh-drift-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-160px, 120px) scale(1.22); }
+  100% { transform: translate(-90px, -110px) scale(0.92); }
+}
+@keyframes mesh-drift-3 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(130px, -140px) scale(1.16) rotate(-35deg); }
+  100% { transform: translate(-100px, -60px) scale(0.88) rotate(-70deg); }
+}
+@keyframes mesh-drift-4 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(110px, 130px) scale(1.12); }
+  100% { transform: translate(150px, -80px) scale(0.94); }
+}
+@keyframes mesh-drift-center {
+  0% { transform: translate(-50%, -50%) scale(0.9); }
+  50% { transform: translate(-40%, -60%) scale(1.25); }
+  100% { transform: translate(-60%, -40%) scale(1.05); }
+}
+
+/* Atmospheric Floating Embers for Crimson Theme */
+.ember-container {
+  display: var(--ember-particles, none);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 998;
+}
+.ember {
+  position: absolute;
+  bottom: -20px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #fb7185;
+  box-shadow: 0 0 10px #f43f5e, 0 0 20px #e11d48;
+  animation: ember-float linear infinite;
+  opacity: 0;
+}
+@keyframes ember-float {
+  0% { transform: translateY(0) translateX(0) scale(0.8); opacity: 0; }
+  15% { opacity: 0.95; }
+  85% { opacity: 0.75; }
+  100% { transform: translateY(-105vh) translateX(45px) scale(1.4); opacity: 0; }
+}
+
 /* Atmospheric Winter Snowfall */
 .snow-container {
   display: var(--winter-snow, none);
@@ -270,6 +433,23 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="mesh-bg" id="mesh-bg" aria-hidden="true">
+  <div class="mesh-blob blob-1"></div>
+  <div class="mesh-blob blob-2"></div>
+  <div class="mesh-blob blob-3"></div>
+  <div class="mesh-blob blob-4"></div>
+  <div class="mesh-blob blob-center"></div>
+</div>
+<div class="ember-container" id="embers" aria-hidden="true">
+  <div class="ember" style="left:7%;animation-duration:8s;animation-delay:0s"></div>
+  <div class="ember" style="left:18%;animation-duration:11s;animation-delay:2.1s"></div>
+  <div class="ember" style="left:29%;animation-duration:7.5s;animation-delay:4.5s"></div>
+  <div class="ember" style="left:44%;animation-duration:12s;animation-delay:1.2s"></div>
+  <div class="ember" style="left:58%;animation-duration:9s;animation-delay:3.7s"></div>
+  <div class="ember" style="left:71%;animation-duration:10s;animation-delay:0.5s"></div>
+  <div class="ember" style="left:82%;animation-duration:8.5s;animation-delay:4s"></div>
+  <div class="ember" style="left:92%;animation-duration:11.5s;animation-delay:2s"></div>
+</div>
 <div class="snow-container" id="snow" aria-hidden="true">
   <div class="flake" style="left:4%;font-size:15px;animation-duration:11s;animation-delay:0s">❄</div>
   <div class="flake" style="left:12%;font-size:18px;animation-duration:14s;animation-delay:3.2s">❅</div>
@@ -292,6 +472,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
   <div class="links">
     <span class="pill" id="engine-status">🔍 Detecting backend...</span>
     <div class="theme-switch" role="radiogroup" aria-label="Appearance theme">
+      <button type="button" class="thm-btn" data-theme-set="crimson" title="Crimson Obsidian mode (Moving Gradients)" aria-label="Crimson theme" aria-checked="false">🔥<span class="t-txt">Crimson</span></button>
       <button type="button" class="thm-btn" data-theme-set="winter" title="Winter Frost mode" aria-label="Winter theme" aria-checked="false">❄️<span class="t-txt">Winter</span></button>
       <button type="button" class="thm-btn" data-theme-set="light" title="Light mode" aria-label="Light theme" aria-checked="false">☀️<span class="t-txt">Light</span></button>
       <button type="button" class="thm-btn" data-theme-set="dark" title="Dark mode" aria-label="Dark theme" aria-checked="false">🌙<span class="t-txt">Dark</span></button>
@@ -370,17 +551,26 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 (()=>{
 // Theme Management
 function initTheme(){
-  const saved=localStorage.getItem('pixit-theme')||'winter';
+  let saved = localStorage.getItem('pixit-theme-v2');
+  if(!saved){
+    saved = 'crimson';
+    try{ localStorage.setItem('pixit-theme-v2', 'crimson'); }catch(_){}
+  }
   setTheme(saved);
   document.querySelectorAll('.thm-btn').forEach(btn=>{
     btn.addEventListener('click',()=>{
-      setTheme(btn.getAttribute('data-theme-set'));
+      const t = btn.getAttribute('data-theme-set');
+      setTheme(t);
+      try{ localStorage.setItem('pixit-theme-v2', t); }catch(_){}
     });
   });
 }
 function setTheme(t){
   document.documentElement.setAttribute('data-theme',t);
-  try{localStorage.setItem('pixit-theme',t)}catch(_){}
+  try{
+    localStorage.setItem('pixit-theme',t);
+    localStorage.setItem('pixit-theme-v2',t);
+  }catch(_){}
   document.querySelectorAll('.thm-btn').forEach(b=>{
     b.setAttribute('aria-checked',b.getAttribute('data-theme-set')===t?'true':'false');
   });
