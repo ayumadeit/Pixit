@@ -36,6 +36,7 @@ Pixit is an image compression tool designed to optimize image files without comp
 - **Safeguard Optimization**: Detects and retains the original file if compression results in a larger file.
 - **Batch Processing & ZIP Export**: Parallel compression with controlled concurrency and archive generation.
 - **Interactive Comparison**: Side-by-side visual inspection of original and compressed results.
+- **Privacy-First Architecture**: Client-side execution with zero permanent data retention, no tracking cookies, and ephemeral server processing.
 - **Aesthetic Appearance System**:
   - 🌙 **Dark Mode (Signature)**: Deep obsidian night mode with animated red-black fluid gradient mesh, frosted glassmorphism, and ruby-rose glow accents.
   - ❄️ **Winter Frost**: Atmospheric glacial cyan aesthetic with cascading CSS snowfall particle animations.
@@ -88,6 +89,15 @@ Pixit/
 ├── index.html               # Frontend interface
 └── README.md
 ```
+
+## Privacy & Data Security
+
+Privacy is a core architectural pillar of PIXIT:
+
+- **Client-Side Privacy by Default**: In *Browser Engine* mode, all image compression, resizing, and format conversions happen locally in your device's memory using the Canvas API. Your photos never leave your machine.
+- **Ephemeral Backend Processing**: When utilizing the optional high-speed Sharp engine, image files are processed transiently in temporary volatile storage (`/tmp`) and are wiped immediately afterward. Original media is never permanently logged or stored.
+- **Zero Tracking & No Cookies**: PIXIT does not use tracking cookies, analytics trackers, advertising beacons, or third-party profiling. Appearance preferences (such as your chosen theme) are saved solely in your browser's `localStorage`.
+- **100% Transparent & Open Source**: The entire pipeline—from frontend client logic to backend controllers—is open source and freely auditable on GitHub.
 
 ## Deployment
 
