@@ -616,6 +616,15 @@ dialog.modal::backdrop {
 <script src="client-api.js"></script>
 <script>
 (()=>{
+const $=s=>document.querySelector(s),MAX=50*1048576;
+const OK=['image/jpeg','image/png','image/webp','image/avif'];
+const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
+const S={q:75,fmt:'original',resize:false,w:'',h:'',mode:'balanced'};
+let items=[],uid=0,run=0,timer,hasBackend=false;
+const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showErr(m){const e=$('#err');if(e){e.textContent=m||'';e.classList.toggle('hidden',!m)}}
+
 // Theme Management
 function initTheme(){
   let saved = localStorage.getItem('pixit-theme') || 'dark';
@@ -651,20 +660,16 @@ if(privacyModal){
   privacyModal.addEventListener('click',e=>{if(e.target===privacyModal)closePrivacy()});
 }
 
-const $=s=>document.querySelector(s),MAX=50*1048576;
-const OK=['image/jpeg','image/png','image/webp','image/avif'];
-const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'};
-const S={q:75,fmt:'original',resize:false,w:'',h:'',mode:'balanced'};
-let items=[],uid=0,run=0,timer,hasBackend=false;
-const fmt=b=>b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(2)+' MB';
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function showErr(m){const e=$('#err');e.textContent=m||'';e.classList.toggle('hidden',!m)}
-
 // Check backend connectivity
 async function initBackendHealth(){
   const statusEl=$('#engine-status');
   if(window.PixitApi){
-    hasBackend=await window.PixitApi.checkHealth();
+    try {
+      hasBackend=await window.PixitApi.checkHealth();
+    } catch(err) {
+      console.warn('Backend health check error:', err);
+      hasBackend=false;
+    }
   }
   if(statusEl){
     if(hasBackend){
@@ -674,6 +679,8 @@ async function initBackendHealth(){
       statusEl.title='Connected to PIXIT Sharp backend at '+window.PixitApi.baseUrl;
     } else {
       statusEl.textContent='Browser Engine (Offline)';
+      statusEl.style.borderColor='var(--line)';
+      statusEl.style.color='var(--mut)';
       statusEl.title='Backend offline. Running in-browser canvas compression.';
     }
   }
@@ -714,11 +721,39 @@ async function add(files){
   }
 }
 const fi=$('#file');
-$('#pick').onclick=e=>{e.stopPropagation();fi.click()};
-$('#add').onclick=()=>fi.click();
-$('#drop').onclick=()=>fi.click();
-$('#drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fi.click()}};
-fi.onchange=()=>{add([...fi.files]);fi.value=''};
+const pickBtn=$('#pick');
+const dropZone=$('#drop');
+const addBtn=$('#add');
+
+if(pickBtn && fi){
+  pickBtn.addEventListener('click', e=>{
+    e.stopPropagation();
+    fi.click();
+  });
+}
+if(dropZone && fi){
+  dropZone.addEventListener('click', e=>{
+    if(pickBtn && (e.target===pickBtn || pickBtn.contains(e.target))) return;
+    fi.click();
+  });
+  dropZone.addEventListener('keydown', e=>{
+    if(e.key==='Enter'||e.key===' '){
+      e.preventDefault();
+      fi.click();
+    }
+  });
+}
+if(addBtn && fi){
+  addBtn.addEventListener('click', ()=>fi.click());
+}
+if(fi){
+  fi.addEventListener('change', ()=>{
+    if(fi.files && fi.files.length){
+      add([...fi.files]);
+      fi.value='';
+    }
+  });
+}
 const ws=$('#ws');
 ['dragenter','dragover'].forEach(n=>ws.addEventListener(n,e=>{e.preventDefault();ws.classList.add('over')}));
 ['dragleave','drop'].forEach(n=>ws.addEventListener(n,e=>{e.preventDefault();if(n==='drop'||!ws.contains(e.relatedTarget))ws.classList.remove('over')}));

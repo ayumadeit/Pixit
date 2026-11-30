@@ -7,11 +7,16 @@ const getApiBase = () => {
   if (typeof window !== 'undefined' && window.PIXIT_API_URL) {
     return window.PIXIT_API_URL.replace(/\/+$/, '');
   }
-  // When running in the browser on live domains (Vercel, custom domain) or same-origin port 5000
   if (typeof window !== 'undefined') {
+    // If opened directly from disk as file:///...
+    if (window.location.protocol === 'file:' || !window.location.hostname) {
+      return 'https://trypixit.vercel.app/api/v1';
+    }
+    // When running in the browser on live domains (Vercel, custom domain)
     if (window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
       return `${window.location.origin}/api/v1`;
     }
+    // When served directly on port 5000
     if (window.location.port === '5000') {
       return `${window.location.origin}/api/v1`;
     }
@@ -28,13 +33,28 @@ const PixitApi = {
    */
   async checkHealth() {
     try {
-      const res = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(3000) });
-      if (!res.ok) return false;
-      const data = await res.json();
-      return data.status === 'UP';
-    } catch {
-      return false;
+      const res = await fetch(`${this.baseUrl}/health`, { signal: AbortSignal.timeout(3500) });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.status === 'UP') return true;
+      }
+    } catch (_) {}
+
+    // Fallback: If local/file attempt failed, try live Vercel backend
+    if (this.baseUrl !== 'https://trypixit.vercel.app/api/v1') {
+      try {
+        const res = await fetch('https://trypixit.vercel.app/api/v1/health', { signal: AbortSignal.timeout(3500) });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.status === 'UP') {
+            this.baseUrl = 'https://trypixit.vercel.app/api/v1';
+            return true;
+          }
+        }
+      } catch (_) {}
     }
+
+    return false;
   },
 
   /**
